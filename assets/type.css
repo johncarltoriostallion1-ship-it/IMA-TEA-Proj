@@ -1,0 +1,315 @@
+/* =========================================================
+   IMA Tea & Co. — Typography upgrade
+   Display: Cormorant Garamond · Text: Inter
+   ========================================================= */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/inter-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/inter-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:italic;font-weight:100 900;font-display:swap;src:url('fonts/inter-latin-wght-italic.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url('fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url('fonts/cormorant-garamond-latin-500-italic.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;src:url('fonts/cormorant-garamond-latin-600-italic.woff2') format('woff2')}
+
+:root{--serif:'Cormorant Garamond','Times New Roman',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+body,button,input,select,textarea{font-family:var(--sans)}
+body{font-size:15.5px;line-height:1.72;letter-spacing:-.003em;font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
+p{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+
+/* ---- Display headings (serif) ---- */
+.h-serif,.section-head h2,.feature h2,.news h2,.hero2 h1,.cat-hero h1,.page-hero h1,.pp2-info h1,
+.cat.poster h3,.rc-copy h2,.blend-copy h3,.ing-copy h2,.quote-band .quote,.story .quote,
+.range-poster b,.legal h2,.cd-head h3,.cd-empty h4,.cd-done h4,footer h5,.mm-feature b,
+.pcard h4,.card h4,.cmp-col h3,.promise h3,.pay-card h3,.info-card h3,.wh-title,.next-card b,.split h2,.form-card h3,.mega h6{
+  font-family:var(--serif)!important;letter-spacing:-.005em!important}
+
+.hero2 h1{font-weight:500!important;font-size:clamp(50px,5.4vw,84px)!important;line-height:1!important;letter-spacing:-.01em!important}
+.hero2 h1 em,.hero2 h1 b{font-weight:600;font-style:italic}
+.cat-hero h1,.page-hero h1{font-weight:500!important;font-size:clamp(44px,5.6vw,80px)!important;line-height:1.02!important}
+.cat-hero h1 b,.page-hero h1 b{font-weight:600!important;font-style:italic}
+.section-head h2,.feature h2,.news h2,.rc-copy h2,.split h2{font-weight:500!important;font-size:clamp(38px,4.4vw,60px)!important;line-height:1.04!important}
+.section-head h2 em,.feature h2 em,.rc-copy h2 em,.split h2 b{font-style:italic;font-weight:600}
+.split h2 b{color:var(--gold-deep)}
+.pp2-info h1{font-weight:600!important;font-size:clamp(40px,4.2vw,62px)!important;line-height:1!important}
+.pp2-info h1 em{font-family:var(--sans);font-style:normal;font-weight:500!important;font-size:clamp(17px,1.5vw,21px)!important;letter-spacing:0!important;margin-top:12px!important;color:#4F8F2C!important}
+.cat.poster h3{font-weight:500!important;font-size:clamp(42px,4.4vw,66px)!important;line-height:.98!important}
+.blend-copy h3,.cmp-col h3{font-weight:600!important;font-size:clamp(30px,3vw,42px)!important;line-height:1.06!important}
+.blend-copy h3 em{font-style:italic}
+.ing-copy h2{font-weight:500!important;font-size:clamp(46px,5vw,72px)!important}
+.quote-band .quote,.story .quote{font-weight:500!important;font-size:clamp(32px,4vw,54px)!important;line-height:1.18!important}
+.range-poster b{font-size:clamp(34px,3.4vw,50px)!important;font-weight:500!important}
+.pcard h4,.card h4{font-size:26px!important;font-weight:600!important;line-height:1.08!important;margin:6px 0 4px!important}
+.promise h3,.pay-card h3,.info-card h3,.form-card h3,.next-card b{font-size:27px!important;font-weight:600!important;line-height:1.1!important}
+.legal h2{font-size:30px!important;font-weight:600!important}
+.cd-head h3{font-size:28px!important;font-weight:600!important;line-height:1.05}
+.cd-empty h4,.cd-done h4{font-size:30px!important}
+footer h5{font-size:24px!important;font-weight:500!important}
+.mm-feature b{font-size:24px!important;font-weight:600!important}
+.wh-title{font-size:clamp(36px,3.6vw,50px)!important;font-weight:500!important}
+
+/* ---- Small headings stay sans for clarity ---- */
+.fi h3,.tl h3,.recipe h3,.step h3,.pack-card small,.faq-group h3{font-family:var(--sans)}
+.step h3,.fi h3,.tl h3,.recipe h3{font-weight:600;letter-spacing:-.01em}
+
+/* ---- Labels, nav and buttons ---- */
+.eyebrow,.h2-eyebrow,.pcard .type,.kick,.cat-hero .kick,.cd-sec,.next-card small,.range-poster small{font-family:var(--sans)!important;font-weight:600!important;letter-spacing:.22em!important}
+.eyebrow{font-size:11px}
+nav.main > .item > a{font-weight:500;letter-spacing:.16em;font-size:12px}
+.btn{font-family:var(--sans);font-weight:600;letter-spacing:.14em;font-size:11.5px;border-radius:999px!important}
+.cat.poster .cat-cta,.cat-cta{letter-spacing:.14em!important}
+.pcard .btn{border-radius:10px!important;letter-spacing:.1em!important;font-size:10.5px!important}
+.cd-go{border-radius:12px!important}
+.field label{font-family:var(--sans);letter-spacing:.14em}
+
+/* ---- Numbers ---- */
+.pk-bags,.promise .big,.ing-no,.stats div{font-family:var(--serif)!important;font-weight:500!important}
+.pk-bags{font-size:76px!important}
+.price,.pk-price,.cd-line,.cd-sum b,.pr,.pcard .price b{font-variant-numeric:tabular-nums}
+
+/* ---- Body copy ---- */
+.section-head p,.blend-copy p,.ing-copy p,.cat-hero p,.page-hero p,.split p,.feature p{font-size:16px;line-height:1.8}
+
+@media (max-width:860px){
+  .hero2 h1{font-size:clamp(42px,11vw,56px)!important;white-space:normal!important}
+  .section-head h2,.feature h2,.rc-copy h2,.split h2{font-size:clamp(34px,9vw,44px)!important}
+  .cat.poster h3{font-size:40px!important}
+  .pp2-info h1{font-size:40px!important}
+}
+.hero2 h1{white-space:normal!important;max-width:620px}
+.hero2 .h2-copy{max-width:600px!important}
+@media (max-width:1500px) and (min-width:861px){.hero2 h1{font-size:clamp(46px,4.8vw,70px)!important}}
+
+/* =========================================================
+   Split navigation: Home · Shop  [LOGO]  Our Story · Contact
+   ========================================================= */
+@media (min-width:861px){
+  header.site{--nav-col:150px;--logo-gap:250px}
+  header.site .head-row{padding:12px 0;min-height:112px}
+  header.site.scrolled .head-row{padding:6px 0;min-height:78px}
+  header.site .logo img{height:88px}
+  header.site.scrolled .logo img{height:60px}
+  header.site .mnav{position:absolute;inset:0;pointer-events:none;display:block}
+  header.site .mnav-list{height:100%;width:min(1140px,88%);margin:0 auto;display:grid;
+    grid-template-columns:1fr var(--nav-col) var(--nav-col) var(--logo-gap) var(--nav-col) var(--nav-col) 1fr;
+    align-items:center;justify-items:center;gap:0;pointer-events:none}
+  header.site .mnav-list > li{pointer-events:auto}
+  header.site .mnav-list > li:nth-child(1){grid-column:2}
+  header.site .mnav-list > li:nth-child(2){grid-column:3}
+  header.site .mnav-list > li:nth-child(3){grid-column:5}
+  header.site .mnav-list > li:nth-child(4){grid-column:6}
+  header.site .mnav-link{padding:14px 6px;font-size:11.5px;letter-spacing:.2em;font-weight:500}
+  header.site .mnav-link::after{left:6px;right:6px;bottom:6px}
+  /* thin gold dividers flanking the logo */
+  header.site .mnav-list::before,header.site .mnav-list::after{content:"";grid-row:1;width:46px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7;align-self:center}
+  header.site .mnav-list::before{grid-column:4;justify-self:start;margin-left:18px}
+  header.site .mnav-list::after{grid-column:4;justify-self:end;margin-right:18px;transform:scaleX(-1)}
+  header.site .actions{position:relative;z-index:2}
+}
+@media (min-width:861px) and (max-width:1120px){
+  header.site{--nav-col:118px;--logo-gap:190px}
+  header.site .mnav-link{letter-spacing:.14em;font-size:11px}
+  header.site .mnav-list::before,header.site .mnav-list::after{display:none}
+  header.site .actions .lbl{display:none}
+}
+
+/* =========================================================
+   Product cards v2 (Tea People style) + hover pop-up
+   ========================================================= */
+.shelf{background:linear-gradient(180deg,#EEF4EA 0%,#E6EFE2 100%)!important;padding-top:96px!important}
+.pc2-tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:-6px 0 34px}
+.pc2-tabs button{padding:11px 24px;border-radius:999px;border:1px solid rgba(20,72,43,.28);background:transparent;font:500 14px var(--sans);color:var(--emerald-deep);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.pc2-tabs button:hover{border-color:var(--emerald)}
+.pc2-tabs button.on{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.pc2-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*22px)/4);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 4px 26px;margin:0 -4px}
+.pc2-track::-webkit-scrollbar{display:none}
+.pc2-track .pc2{scroll-snap-align:start}
+.pc2-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin:4px 0 30px}
+.pc2-nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(20,72,43,.25);background:#fff;color:var(--emerald);display:grid;place-items:center;cursor:pointer;transition:background .3s,color .3s,opacity .3s}
+.pc2-nav button:hover:not(:disabled){background:var(--emerald);color:#fff}
+.pc2-nav button:disabled{opacity:.35;cursor:default}
+.pc2-nav svg{width:18px;height:18px}
+#gridDots{display:flex;gap:6px}
+#gridDots i{width:8px;height:8px;border-radius:99px;background:rgba(20,72,43,.22);transition:width .35s,background .35s}
+#gridDots i.on{width:28px;background:var(--emerald)}
+.grid.four:has(.pc2),.grid:has(.pc2){gap:22px}
+
+.pc2{position:relative;background:#fff;border-radius:18px;padding:10px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(20,40,25,.05);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s;animation:fadeUp .6s both}
+.pc2:hover{transform:translateY(-6px);box-shadow:0 30px 50px -28px rgba(20,60,35,.45)}
+.pc2-media{position:relative;display:block;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#fff}
+.pc2-img{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .5s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.pc2-img img{max-height:86%;max-width:80%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(40,30,10,.16))}
+.pc2-alt{opacity:0;transform:scale(1.08)}
+.pc2-alt.scene img{max-width:none;max-height:none;width:100%;height:100%;object-fit:cover;filter:none}
+.pc2-media.has-alt:hover .pc2-main,.pc2:hover .pc2-media.has-alt .pc2-main{opacity:0;transform:scale(.94)}
+.pc2:hover .pc2-alt{opacity:1;transform:scale(1)}
+.pc2:not(:has(.has-alt)):hover .pc2-main{transform:scale(1.05)}
+.pc2-badge{position:absolute;top:10px;left:10px;z-index:3;background:var(--emerald);color:#fff;font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:7px 11px;border-radius:999px}
+/* the pop-up */
+.pc2-quick{position:absolute;left:50%;top:calc(10px + (100% - 20px) * 0);z-index:4;display:flex;align-items:center;gap:8px;white-space:nowrap;
+  padding:11px 18px;border:none;border-radius:999px;background:rgba(15,44,37,.92);backdrop-filter:blur(6px);color:#fff;font:600 12px var(--sans);letter-spacing:.04em;cursor:pointer;
+  opacity:0;transform:translate(-50%,14px) scale(.92);transition:opacity .35s ease,transform .45s cubic-bezier(.34,1.56,.64,1),background .3s;box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
+.pc2-quick svg{width:16px;height:16px}
+.pc2-quick:hover{background:var(--gold-deep)}
+.pc2:hover .pc2-quick,.pc2-quick:focus-visible{opacity:1;transform:translate(-50%,0) scale(1)}
+.pc2-body{padding:16px 10px 10px;display:flex;flex-direction:column;flex:1}
+.pc2-type{font:600 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep)}
+.pc2 h4{font:600 17px/1.3 var(--sans)!important;letter-spacing:-.01em!important;margin:6px 0 2px!important;color:var(--emerald-deep)}
+.pc2 h4 a:hover{color:var(--gold-deep)}
+.pc2-sub{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.4}
+.pc2-price{font-size:13.5px;color:var(--muted);margin-top:auto}
+.pc2-price b{font-size:17px;color:var(--emerald-deep);font-weight:700;font-variant-numeric:tabular-nums}
+.pc2-packs{display:flex;align-items:center;gap:5px;margin:10px 0 16px;flex-wrap:wrap}
+.pc2-packs span{font-size:11.5px;font-weight:600;color:var(--emerald);background:#EEF5E6;border-radius:6px;padding:3px 8px}
+.pc2-packs i{font-style:normal;font-size:11.5px;color:var(--muted);margin-left:2px}
+.pc2-buy{display:block;text-align:center;padding:12px;border:1.5px solid var(--emerald-deep);border-radius:999px;font:600 14px var(--sans);color:var(--emerald-deep);transition:background .3s,color .3s}
+.pc2-buy:hover{background:var(--emerald-deep);color:#fff}
+/* quick add sits at the bottom of the photo */
+.pc2-quick{top:auto;bottom:calc(100% - 10px - var(--mh,0px))}
+@media (hover:hover){.pc2-quick{bottom:auto;top:calc(10px + var(--qt,72%))}}
+@media (max-width:1100px){.pc2-track{grid-auto-columns:calc((100% - 2*22px)/3)}}
+@media (max-width:760px){
+  .pc2-track{grid-auto-columns:72%;gap:14px}
+  .pc2-tabs button{padding:9px 16px;font-size:13px}
+  .pc2-quick{opacity:1;transform:translate(-50%,0);padding:9px 14px;font-size:11px}
+  .pc2-quick span{display:none}.pc2-quick{left:auto;right:16px;transform:none;padding:10px;border-radius:50%}
+  .grid.four:has(.pc2){grid-template-columns:1fr 1fr;gap:12px}
+  .pc2 h4{font-size:15px!important}
+}
+.pc2-top{position:relative}
+.pc2-img img{position:absolute;inset:7% 10%;width:80%;height:86%;max-width:none;max-height:none;object-fit:contain}
+.pc2-alt.scene img{inset:0;width:100%;height:100%;object-fit:cover}
+.pc2-quick,.pc2-quick[class]{top:auto!important;bottom:14px!important}
+@media (max-width:760px){.pc2-quick,.pc2-quick[class]{bottom:10px!important}}
+
+/* ---- Uniform "pop" hover for every product card ---- */
+.pc2{border:1px solid transparent;transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s,border-color .5s}
+.pc2:hover{transform:translateY(-8px);border-color:rgba(198,166,107,.55);box-shadow:0 34px 60px -30px rgba(20,60,35,.5)}
+.pc2-media{background:radial-gradient(70% 60% at 50% 55%,#F7F4EC 0%,#fff 70%)}
+.pc2-media::after{content:"";position:absolute;left:50%;bottom:7%;width:46%;height:6%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(40,30,10,.22),transparent);transition:width .5s,opacity .5s;z-index:0}
+.pc2-main{z-index:1}
+.pc2-main img{filter:drop-shadow(0 10px 12px rgba(40,30,10,.12))!important;transition:transform .6s cubic-bezier(.34,1.4,.64,1),filter .6s}
+.pc2:hover .pc2-main,.pc2:not(:has(.has-alt)):hover .pc2-main{transform:none!important;opacity:1!important}
+.pc2:hover .pc2-main img{transform:translateY(-6px) scale(1.03) rotate(-1deg);filter:drop-shadow(0 26px 22px rgba(40,30,10,.22))!important}
+.pc2:hover .pc2-media::after{width:36%;opacity:.7}
+.pc2-media:focus{outline:none}
+.pc2-media:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.pc2:hover .pc2-buy{background:var(--emerald-deep);color:#fff}
+@media (prefers-reduced-motion:reduce){.pc2,.pc2 *{transition:none!important}}
+.pc2-img img{inset:9% 12%!important;width:76%!important;height:82%!important}
+
+/* =========================================================
+   Text font → Montserrat (headings stay Cormorant Garamond)
+   Balanced weights: 300 light · 400 body · 500 medium · 600 labels/titles · 700 prices
+   ========================================================= */
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/montserrat-latin-wght-normal.woff2') format('woff2')}
+@font-face{font-family:'Montserrat';font-style:italic;font-weight:100 900;font-display:swap;src:url('fonts/montserrat-latin-wght-italic.woff2') format('woff2')}
+:root{--sans:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif}
+body{font-size:15px;font-weight:400;line-height:1.75;letter-spacing:0;font-feature-settings:normal}
+p,li,.pc2-sub,.cd-info small,.field input,.field textarea{font-weight:400}
+.section-head p,.blend-copy p,.ing-copy p,.cat-hero p,.page-hero p,.split p,.feature p,.hero2 p{font-weight:400;font-size:15.5px;color:var(--muted)}
+.hero2 p,.cat-hero p,.page-hero p{color:rgba(245,238,223,.82)}
+/* labels / eyebrows: small, wide, semi-bold */
+.eyebrow,.h2-eyebrow,.pc2-type,.kick,.cat-hero .kick,.cd-sec,.next-card small,.range-poster small,.pcard .type{font-weight:600!important;letter-spacing:.2em!important;font-size:10.5px}
+/* navigation: medium, not heavy */
+nav.main > .item > a,.mnav-link{font-weight:500!important;letter-spacing:.18em!important;font-size:11.5px!important}
+/* buttons: semi-bold */
+.btn,.pc2-buy,.pc2-quick,.pc2-tabs button,.cd-cont{font-family:var(--sans)!important;font-weight:600!important}
+.btn{letter-spacing:.14em;font-size:11px}
+.pc2-buy{font-size:13px;letter-spacing:.02em}
+.pc2-quick{font-size:11.5px;letter-spacing:.02em}
+.pc2-tabs button{font-size:13px;font-weight:500!important}
+.pc2-tabs button.on{font-weight:600!important}
+/* card + small titles: semi-bold */
+.pc2 h4{font-weight:600!important;font-size:16px!important;letter-spacing:-.005em!important}
+.fi h3,.tl h3,.recipe h3,.step h3{font-weight:600;letter-spacing:-.005em}
+.cd-name{font-weight:600}
+/* prices: bold for emphasis */
+.pc2-price b,.cd-sum b,.pk-price,.cd-line{font-weight:700}
+.pc2-price,.pc2-packs i{font-weight:400}
+.pc2-packs span{font-weight:600}
+/* light accents */
+.pp2-info h1 em{font-weight:400!important}
+.mm-col a{font-weight:400}
+footer li,footer p{font-weight:400}
+
+/* =========================================================
+   Everything in Montserrat (titles included), balanced weights
+   ========================================================= */
+:root{--serif:'Montserrat',system-ui,sans-serif}
+.h-serif,.section-head h2,.feature h2,.news h2,.hero2 h1,.cat-hero h1,.page-hero h1,.pp2-info h1,
+.cat.poster h3,.rc-copy h2,.blend-copy h3,.ing-copy h2,.quote-band .quote,.story .quote,
+.range-poster b,.legal h2,.cd-head h3,.cd-empty h4,.cd-done h4,footer h5,.mm-feature b,
+.pcard h4,.card h4,.cmp-col h3,.promise h3,.pay-card h3,.info-card h3,.wh-title,.next-card b,.split h2,.form-card h3,.mega h6,
+.pk-bags,.promise .big,.ing-no,.stats div,.cat.poster .kick span{font-family:'Montserrat',sans-serif!important;letter-spacing:-.02em!important}
+/* Big titles: light + one semi-bold accent */
+.hero2 h1{font-weight:300!important;font-size:clamp(40px,4.4vw,66px)!important;line-height:1.08!important;letter-spacing:-.03em!important}
+.hero2 h1 em,.hero2 h1 b,.hero2 h1 span + em{font-weight:600!important;font-style:normal!important}
+.cat-hero h1,.page-hero h1{font-weight:300!important;font-size:clamp(36px,4.4vw,62px)!important;line-height:1.08!important;letter-spacing:-.03em!important}
+.cat-hero h1 b,.page-hero h1 b{font-weight:600!important;font-style:normal!important}
+.section-head h2,.feature h2,.news h2,.rc-copy h2,.split h2,.wh-title{font-weight:300!important;font-size:clamp(32px,3.6vw,50px)!important;line-height:1.12!important;letter-spacing:-.03em!important}
+.section-head h2 em,.feature h2 em,.rc-copy h2 em,.split h2 b,.news h2 em{font-style:normal!important;font-weight:600!important}
+.pp2-info h1{font-weight:600!important;font-size:clamp(32px,3.4vw,48px)!important;line-height:1.08!important;letter-spacing:-.035em!important}
+.cat.poster h3,.range-poster b{font-weight:300!important;font-size:clamp(34px,3.6vw,52px)!important;line-height:1.05!important}
+.blend-copy h3,.cmp-col h3{font-weight:300!important;font-size:clamp(26px,2.6vw,36px)!important;line-height:1.15!important}
+.blend-copy h3 em{font-style:normal!important;font-weight:600!important}
+.ing-copy h2{font-weight:300!important;font-size:clamp(36px,4vw,56px)!important}
+.quote-band .quote,.story .quote{font-weight:300!important;font-style:normal!important;font-size:clamp(24px,2.8vw,38px)!important;line-height:1.35!important;letter-spacing:-.02em!important}
+.quote-band .quote b,.story .quote b,.story .quote em{font-weight:600!important;font-style:normal!important}
+/* Medium titles: semi-bold */
+.pcard h4,.card h4,.promise h3,.pay-card h3,.info-card h3,.form-card h3,.next-card b,.legal h2,.cd-head h3,.cd-empty h4,.cd-done h4,.mm-feature b{font-weight:600!important;letter-spacing:-.02em!important}
+.promise h3,.pay-card h3,.info-card h3,.form-card h3,.next-card b{font-size:20px!important}
+.legal h2{font-size:22px!important}
+.cd-head h3{font-size:20px!important}
+.cd-empty h4,.cd-done h4{font-size:22px!important}
+.mm-feature b{font-size:18px!important}
+footer h5{font-weight:600!important;font-size:13px!important;letter-spacing:.16em!important;text-transform:uppercase}
+/* Big numbers: light */
+.pk-bags{font-weight:300!important;font-size:64px!important}
+.promise .big{font-weight:300!important}
+.ing-no{font-weight:200!important}
+.cat.poster .kick span{font-style:normal!important;font-size:12px!important;font-weight:600!important}
+@media (max-width:860px){
+  .hero2 h1{font-size:clamp(34px,9vw,44px)!important}
+  .section-head h2,.feature h2,.rc-copy h2,.split h2{font-size:clamp(28px,7.5vw,36px)!important}
+  .cat.poster h3{font-size:32px!important}
+  .pp2-info h1{font-size:32px!important}
+}
+
+/* ---- Bolder nav (Tea People style) ---- */
+nav.main > .item > a,.mnav-link,header.site .mnav-link{font-weight:700!important;font-size:12.5px!important;letter-spacing:.12em!important;color:var(--emerald-deep)!important}
+.mnav-list > li:hover > .mnav-link,.mnav-link.active,header.site .mnav-link.active{color:var(--gold-deep)!important}
+header.site .mnav-link::after{height:2px!important}
+.mnav-link svg{width:10px!important;height:10px!important;opacity:.9!important;stroke-width:2.4}
+.actions a,.actions .lbl{font-weight:700!important;font-size:13px!important;color:var(--emerald-deep)!important}
+.actions svg{stroke-width:2!important;width:22px!important;height:22px!important}
+@media (max-width:860px){.mnav-link{font-size:14px!important;letter-spacing:.08em!important}}
+
+/* ---------- Product reviews ---------- */
+.rv-wrap{padding-top:80px!important;padding-bottom:40px!important;border-top:1px solid var(--line)}
+.rv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.rv-head h2{margin-top:10px}
+.rv-sum{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px}
+.rv-sum b{font-size:40px;font-weight:300;color:var(--emerald-deep);line-height:1}
+.stars{display:inline-flex;gap:2px;color:#D9D3C2;font-size:16px;letter-spacing:0}
+.stars i{font-style:normal}.stars i.on{color:#C9A24A}
+.rv-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:34px;align-items:start}
+.rv-list{display:grid;gap:14px}
+.rv{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.rv-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.rv-top small{color:var(--muted);font-size:12px}
+.rv p{color:var(--charcoal);line-height:1.75;margin-bottom:12px}
+.rv b{font-size:13px;color:var(--emerald-deep)}
+.rv-empty{padding:40px 24px;border:1.5px dashed rgba(20,72,43,.2);border-radius:16px;text-align:center;color:var(--muted)}
+.rv-form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;position:sticky;top:120px}
+.rv-form h3{font-size:20px;font-weight:600;color:var(--emerald-deep);margin-bottom:12px}
+.rv-form .field{margin-bottom:12px}
+.rv-form .btn{width:100%;justify-content:center}
+.rv-note{font-size:12px;color:var(--muted);margin-top:10px}
+.rv-rate{display:inline-flex;flex-direction:row-reverse;gap:4px;margin-bottom:14px}
+.rv-rate input{position:absolute;opacity:0;pointer-events:none}
+.rv-rate label{font-size:30px;color:#D9D3C2;cursor:pointer;transition:color .2s,transform .2s;line-height:1}
+.rv-rate label:hover,.rv-rate label:hover ~ label,.rv-rate input:checked ~ label{color:#C9A24A}
+.rv-rate label:hover{transform:scale(1.15)}
+@media (max-width:860px){.rv-grid{grid-template-columns:1fr}.rv-form{position:static}}

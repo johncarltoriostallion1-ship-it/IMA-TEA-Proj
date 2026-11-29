@@ -1,0 +1,122 @@
+/* =========================================================
+   FOREST theme — built from the hero photo
+   deep forest green · kraft tan · gold rim · fresh leaf green
+   ========================================================= */
+html.theme-forest{
+  --emerald:#14482B; --emerald-deep:#0A2617; --jade:#23633A;
+  --ivory:#F4ECD6; --ivory-2:#FBF7EC;
+  --gold:#D6AE6A; --gold-light:#F0D9A6; --gold-deep:#A9793A;
+  --charcoal:#1D2A20; --muted:#5F6B60; --line:rgba(214,174,106,.35);
+  --leaf:#6FB33F; --kraft:#D3A66A;
+}
+html.theme-forest body{background:var(--ivory-2)}
+html.theme-forest .announce{background:#071C11;color:var(--gold-light)}
+
+/* ---------- Hero: full-bleed photo ---------- */
+html.theme-forest .hero2,.hero2{background:#061A0F}
+.hero2 .h2-bg{animation:none!important;transform:none!important;filter:none!important;background:#061A0F!important;overflow:hidden}
+.hero2 .h2-bg::after{display:none}
+.hero2 .h2-bg picture,.hero2 .h2-bg img{position:absolute;inset:0;width:100%;height:100%}
+.hero2 .h2-bg img{object-fit:cover;object-position:72% 46%;transform:scale(1.04);animation:heroIn 2.2s var(--ease) forwards}
+@keyframes heroIn{to{transform:scale(1)}}
+.hero2 .h2-shade{background:
+  linear-gradient(90deg,rgba(4,20,11,.88) 0%,rgba(4,20,11,.62) 30%,rgba(4,20,11,.12) 52%,transparent 64%),
+  linear-gradient(0deg,rgba(4,20,11,.55) 0%,transparent 22%)!important}
+.hero2{min-height:clamp(600px,calc(100vh - 205px),820px)!important;padding:80px 0 90px!important}
+.hero2 .h2-copy{max-width:520px}
+.h2-frame{border-color:rgba(214,174,106,.28)}
+
+html.theme-forest .h2-eyebrow{color:var(--gold-light)}
+html.theme-forest .h2-eyebrow span{background:var(--gold)}
+html.theme-forest .hero2 h1{color:#F7F1E1}
+html.theme-forest .hero2 h1 em{background:linear-gradient(100deg,#F3DFAE 0%,#D6AE6A 45%,#9FCB6B 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.theme-forest .hero2 p{color:rgba(247,241,225,.78)!important}
+html.theme-forest .h2-badges{border-top-color:rgba(214,174,106,.28)}
+html.theme-forest .h2-badges li + li{border-left-color:rgba(214,174,106,.28)}
+html.theme-forest .h2-badges b{color:#F7F1E1!important}
+
+/* Buttons */
+html.theme-forest .btn-gold{background:linear-gradient(135deg,#F3DFAE,#D6AE6A 50%,#B0823F);color:#0A2617;box-shadow:0 12px 30px -12px rgba(214,174,106,.75)}
+html.theme-forest .btn-emerald{background:var(--emerald);color:#F7F1E1}
+html.theme-forest .btn-emerald:hover{background:var(--jade)}
+html.theme-forest .btn-ghost{border-color:var(--gold);color:#F7F1E1}
+
+/* Services & cards */
+html.theme-forest .svc .ic{background:#E9F1DD;color:var(--emerald)}
+html.theme-forest .svc:hover .ic{background:var(--emerald);color:var(--gold-light)}
+html.theme-forest .card .label,html.theme-forest .pp-main .label{background:var(--leaf);color:#fff}
+html.theme-forest .badge{background:var(--leaf);color:#fff}
+html.theme-forest .pcard .media,html.theme-forest .pp-main{background:radial-gradient(circle at 50% 40%,#FFFFFF,#EEF2E3 72%)}
+
+/* Category tiles */
+html.theme-forest .cat-tea .bg{background:radial-gradient(circle at 72% 30%,#2F7A3E 0%,#14482B 50%,#071C11 100%)}
+html.theme-forest .cat-coffee .bg{background:radial-gradient(circle at 72% 30%,#C99A5B 0%,#7B5427 55%,#3A2410 100%)}
+
+/* Feature (new blend): spotlight like the hero photo */
+html.theme-forest .feature .vis{background:radial-gradient(40% 55% at 50% 20%,rgba(130,190,90,.35),transparent 70%),radial-gradient(circle at 50% 55%,#1E5A34,#0C2E1A 70%,#061A0F)}
+html.theme-forest .feature .vis .ring{border-color:rgba(214,174,106,.35)}
+html.theme-forest .feature h2 em{color:var(--jade)}
+
+/* Dark bands */
+html.theme-forest .story{background:radial-gradient(60% 80% at 50% 0%,rgba(110,180,70,.18),transparent 70%),linear-gradient(180deg,#0E3320,#071C11)}
+html.theme-forest .news{background:linear-gradient(120deg,#1E5A34,#0E3320)}
+html.theme-forest footer{background:#061A0F}
+html.theme-forest .brew{background:linear-gradient(135deg,#14482B,#0A2617)}
+
+/* Inner page banners — dark forest with spotlight */
+html.theme-forest .page-hero{background:radial-gradient(35% 90% at 78% 0%,rgba(130,190,90,.28),transparent 70%),radial-gradient(60% 120% at 80% 40%,#1A5232 0%,#0C2E1A 45%,#061A0F 100%)}
+html.theme-forest .page-hero h1 b{background:linear-gradient(100deg,#F3DFAE,#D6AE6A 50%,#9FCB6B);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Mega menu & product page accents */
+html.theme-forest .mm-feature{background:radial-gradient(circle at 80% 0%,rgba(130,190,90,.3),transparent 60%),linear-gradient(135deg,#14482B,#0A2617)}
+html.theme-forest .shop-filter button.on,html.theme-forest .pp-sizes button.on{background:var(--emerald);border-color:var(--emerald)}
+html.theme-forest .ticks li::before{border-color:var(--leaf)}
+html.theme-forest .story-visual{background:radial-gradient(40% 50% at 50% 15%,rgba(130,190,90,.35),transparent 70%),radial-gradient(circle at 50% 55%,#1E5A34,#0C2E1A 70%)}
+
+/* ---------- Hero on tablets & phones ---------- */
+@media (max-width:860px){
+  .hero2{min-height:0!important;padding:0 0 64px!important;display:block!important}
+  .hero2 .h2-bg{position:relative!important;inset:auto;height:62vw;max-height:440px}
+  .hero2 .h2-bg img{object-position:78% 50%}
+  .hero2 .h2-shade{top:auto;height:100%;background:linear-gradient(0deg,#061A0F 0%,rgba(6,26,15,.2) 30%,transparent 45%)!important}
+  .hero2 .h2-inner{margin-top:-30px;position:relative}
+  .hero2 .h2-copy{max-width:none}
+  .h2-frame{inset:10px!important}
+}
+
+/* ---------- Review-only theme switch ---------- */
+.theme-switch{position:fixed;left:18px;bottom:18px;z-index:200;display:flex;align-items:center;gap:4px;padding:5px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border:1px solid rgba(0,0,0,.08);border-radius:999px;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);font-family:var(--sans)}
+.theme-switch span{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#777;padding:0 8px 0 10px;font-weight:600}
+.theme-switch button{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:8px 14px;border-radius:999px;color:#555;transition:all .25s}
+.theme-switch button.on{background:#14482B;color:#F0D9A6}
+@media (max-width:860px){
+  .hero2 .h2-inner{margin-top:0!important;padding-top:26px;display:block!important}
+  .hero2 .h2-copy{width:100%;min-width:0;max-width:100%!important}
+  .hero2 p{max-width:100%!important;font-size:14.5px!important}
+  .h2-badges{gap:0}
+  .h2-badges li{white-space:normal!important;padding-right:10px!important;font-size:8.5px!important;letter-spacing:.16em!important}
+  .h2-badges li + li{padding-left:10px!important}
+  .h2-badges b{font-size:17px!important}
+  .h2-cta{flex-direction:column;gap:18px!important}
+}
+
+/* ---------- Clean hero ---------- */
+.hero2 .h2-shade{background:linear-gradient(90deg,rgba(4,20,11,.78) 0%,rgba(4,20,11,.45) 32%,transparent 58%)!important}
+.hero2 .h2-copy{max-width:470px}
+.h2-eyebrow{gap:0!important;letter-spacing:.3em!important;font-size:10.5px!important}
+.h2-eyebrow span{display:none}
+.hero2 h1{font-size:clamp(34px,3.3vw,50px)!important;margin:16px 0 18px!important}
+.hero2 p{margin-bottom:32px!important;max-width:400px!important}
+.hero2 .btn{box-shadow:none!important}
+.page-hero::before,.page-hero .ghost-word{display:none}
+
+/* Theme switch: tucked away until hovered */
+.theme-switch{opacity:.35;transform:scale(.88);transform-origin:left bottom;transition:opacity .3s,transform .3s}
+.theme-switch:hover{opacity:1;transform:none}
+@media (max-width:860px){
+  .hero2 .h2-shade{background:linear-gradient(0deg,#061A0F 0%,rgba(6,26,15,.15) 30%,transparent 45%)!important}
+  .hero2 .h2-inner{padding-top:22px}
+}
+/* hero photo v2 framing */
+.hero2 .h2-bg img{object-position:66% 50%}
+@media (max-width:860px){.hero2 .h2-bg{height:58vw}.hero2 .h2-bg img{object-position:72% 50%}}
