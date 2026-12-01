@@ -148,11 +148,13 @@
     toast.innerHTML = h; toast.classList.add('on');
     clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 2600);
   };
+  const px = (...a) => { try { if (window.fbq) window.fbq(...a); } catch (e) {} };
   const addToCart = (id, bags, qty = 1) => {
     const p = byId(id); const s = p && p.sizes && p.sizes.find((z) => z[0] === +bags); if (!s) return;
     const ex = cart.find((i) => i.id === id && i.bags === +bags);
     if (ex) ex.qty = Math.min(50, ex.qty + qty); else cart.push({ id, bags: +bags, qty, price: s[1], name: p.name, img: p.img });
     saveCart(); paintCart();
+    px('track', 'AddToCart', { content_ids: [id], content_name: p.name, content_type: 'product', value: s[1] * qty, currency: 'PHP' });
     lastAdded = id + ':' + (+bags);
     const bd = $('#cartCount'); if (bd) { bd.classList.remove('bump'); void bd.offsetWidth; bd.classList.add('bump'); }
     openCart();
@@ -322,6 +324,7 @@
 
     const paint = () => {
       document.title = `${x.name} — IMA Tea & Co.`;
+      if (!x._vc) { x._vc = 1; px('track', 'ViewContent', { content_ids: [x.id], content_name: x.name, content_type: 'product', value: x.sizes && x.sizes[0] ? x.sizes[0][1] : 0, currency: 'PHP' }); }
       const crumb = $('#pdCrumb'); if (crumb) crumb.innerHTML = `<a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span>${x.name}`;
       size = x.sizes ? (size && x.sizes.find((s) => s[0] === size[0])) || x.sizes[0] : null;
       $('#ppTitle').innerHTML = `${x.name} <em>${x.sub}</em>`;
@@ -463,7 +466,7 @@
         <button class="cd-cont" data-close>Continue shopping</button>
       </footer>` : ''}`;
     lastAdded = null;
-    const go = $('#cdToCheckout'); if (go) go.onclick = () => { paintCheckout(); setStep(1); };
+    const go = $('#cdToCheckout'); if (go) go.onclick = () => { paintCheckout(); setStep(1); px('track', 'InitiateCheckout', { value: cartTotal(), currency: 'PHP', num_items: cart.reduce((n, i) => n + i.qty, 0), content_ids: cart.map((i) => i.id), content_type: 'product' }); };
   };
   $('#cdBag').addEventListener('click', (e) => {
     const q = e.target.closest('[data-d]'), rm = e.target.closest('[data-rm]');
@@ -514,6 +517,7 @@
       const r = await sbFetch('/rest/v1/rpc/place_order', { method: 'POST', body: JSON.stringify({ customer, cart: cart.map((i) => ({ product_id: i.id, bags: i.bags, qty: i.qty })) }) });
       const d = await r.json();
       if (!r.ok) throw new Error(d.message || 'Something went wrong.');
+      px('track', 'Purchase', { value: +d.subtotal, currency: 'PHP', content_ids: cart.map((i) => i.id), content_type: 'product', num_items: cart.reduce((n, i) => n + i.qty, 0) }, { eventID: 'order-' + d.order_no });
       cart = []; saveCart(); paintCart();
       const viber = setting('contact.viber') || '';
       $('#cdCheckout').innerHTML = `
