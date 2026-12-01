@@ -313,3 +313,8 @@ header.site .mnav-link::after{height:2px!important}
 .rv-rate label:hover,.rv-rate label:hover ~ label,.rv-rate input:checked ~ label{color:#C9A24A}
 .rv-rate label:hover{transform:scale(1.15)}
 @media (max-width:860px){.rv-grid{grid-template-columns:1fr}.rv-form{position:static}}
+
+/* iOS Safari fix: % heights inside grid cells can blow up — use fixed sizes */
+.cd-mini-img img{height:auto!important;width:auto!important;max-height:42px;max-width:36px;object-fit:contain;display:block}
+.cd-img img{height:auto!important;width:auto!important;max-height:78px;max-width:64px;object-fit:contain;display:block}
+@media (max-width:860px){.cd-img img{max-height:68px;max-width:56px}}
