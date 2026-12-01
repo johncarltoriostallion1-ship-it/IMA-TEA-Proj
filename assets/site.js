@@ -91,6 +91,18 @@
     const v = setting('contact.' + a.dataset.social);
     if (SETTINGS.contact && !v) a.remove(); else if (v) a.href = v;
   });
+  // Footer: payment badges follow the payment methods turned on in Settings
+  const payEl = document.querySelector('.f-bottom .pay'), PM = SETTINGS.payments;
+  if (payEl && PM) {
+    const lbl = [['cod', 'Cash on Delivery'], ['bank', 'InstaPay QR'], ['gcash', 'GCash'], ['maya', 'Maya']].filter(([k]) => PM[k]).map(([, l]) => `<span>${l}</span>`).join('');
+    if (lbl) payEl.innerHTML = lbl;
+  }
+  // Footer: collapsible link groups on phones
+  document.querySelectorAll('footer .f-grid > div h5').forEach((h) => {
+    h.setAttribute('role', 'button'); h.tabIndex = 0;
+    const t = () => h.parentElement.classList.toggle('open');
+    h.addEventListener('click', t); h.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+  });
   const C = SETTINGS.content || {};
   const setTxt = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
   setTxt('heroEyebrow', C.hero_eyebrow); setTxt('heroTitle', C.hero_title); setTxt('heroTitleEm', C.hero_title_em); setTxt('heroText', C.hero_text);

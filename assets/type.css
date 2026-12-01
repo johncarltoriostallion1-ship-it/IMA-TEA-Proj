@@ -326,3 +326,38 @@ header.site .mnav-link::after{height:2px!important}
   .cat.poster .kick{flex-wrap:nowrap;white-space:nowrap;letter-spacing:.16em!important}
   .cat.poster h3{margin:12px 0 10px!important}
 }
+
+/* ---------- Mobile polish (Dec 2026) ---------- */
+@media (max-width:860px){
+  /* Our Story band: keep text inside the gold frame */
+  .story::before{inset:14px!important}
+  .story .container{padding-left:34px!important;padding-right:34px!important}
+  .story .quote{font-size:23px!important;line-height:1.35!important;margin:18px auto 22px!important}
+  .story p{font-size:14px;line-height:1.75;margin-bottom:30px}
+  /* Collection heroes: breadcrumb below the photo, not on it */
+  .cat-hero-in{margin-top:0!important;padding-top:26px!important}
+  /* Filter tabs: one tidy row that swipes */
+  .shop-filter,.pc2-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;justify-content:flex-start!important;padding-bottom:2px}
+  .shop-filter::-webkit-scrollbar,.pc2-tabs::-webkit-scrollbar{display:none}
+  .shop-filter button,.pc2-tabs button{flex:none!important;white-space:nowrap;padding:9px 11px!important;letter-spacing:.08em!important;font-size:10px!important}
+  .pc2-tabs button{letter-spacing:0!important;font-size:12.5px!important}
+  .pc2-tabs{width:max-content;max-width:100%;margin-left:auto;margin-right:auto}
+  /* Footer: compact, collapsible */
+  footer{padding-top:44px!important}
+  footer .f-grid{grid-template-columns:1fr!important;gap:0!important;padding-bottom:18px!important}
+  footer .f-grid > div:first-child{text-align:center;padding-bottom:24px}
+  footer .f-logo{margin:0 auto 14px!important}
+  footer .f-logo img{width:72px!important;height:72px!important}
+  footer .f-grid > div:first-child p{max-width:280px;margin:0 auto;font-size:13px}
+  footer .socials{justify-content:center;margin-top:16px!important}
+  footer .f-grid > div + div{border-top:1px solid rgba(198,166,107,.18)}
+  footer .f-grid > div + div h5{display:flex;justify-content:space-between;align-items:center;margin:0!important;padding:17px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  footer .f-grid > div + div h5::after{content:"+";font-size:20px;font-weight:300;letter-spacing:0;color:var(--gold-light);line-height:1;transition:transform .25s}
+  footer .f-grid > div.open h5::after{transform:rotate(45deg)}
+  footer .f-grid > div + div ul{display:none;padding:0 2px 16px}
+  footer .f-grid > div.open ul{display:block}
+  footer .f-grid > div + div li{margin-bottom:10px}
+  footer .f-grid > div:last-child{border-bottom:1px solid rgba(198,166,107,.18)}
+  footer .f-bottom{align-items:center!important;text-align:center;padding:20px 0 26px!important;border-top:none!important}
+  footer .f-bottom .pay{justify-content:center}
+}
