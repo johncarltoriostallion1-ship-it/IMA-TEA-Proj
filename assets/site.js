@@ -240,7 +240,8 @@
   /* ---------- Hero banner slider (extra slides managed in admin → Website content) ---------- */
   const UNS = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
   const DEFAULT_SLIDES = [
-    { image: 'assets/hero-moringa-tea.webp', image_m: 'assets/hero-moringa-tea-sm.webp', pos: '62% 50%', pos_m: '78% 50%',
+    { image: 'assets/hero-moringa-tea.webp', image_m: 'assets/hero-moringa-tea-sm.webp', pos: '62% 50%', pos_m: '64% 50%',
+      pouches: ['assets/p-guyabano-front.webp'], pclass: 'edge',
       eyebrow: 'Your daily ritual', title: 'A calm cup of', title_em: 'malunggay goodness.',
       text: 'Light, earthy and naturally herbal. Enjoy IMA Malunggay Tea warm in the morning or iced in the afternoon.', cta: 'Shop Herbal Teas', href: 'herbal-teas.html' },
     { image: UNS('1790053101987-edded0e97537', 1920), image_m: UNS('1790053101987-edded0e97537', 900), pos: '60% 40%',
@@ -270,7 +271,7 @@
       const lay = document.createElement('div'); lay.className = 'h2-alt'; lay.dataset.i = k + 1;
       const pos = (mob && x.pos_m) || x.pos || '50% 50%';
       lay.innerHTML = `<img data-src="${esc(mob && x.image_m ? x.image_m : x.image)}" alt="" decoding="async" style="object-position:${esc(pos)}" />` +
-        ((x.pouches || []).length ? `<div class="h2-pouches n${x.pouches.length}">${x.pouches.map((u) => `<img data-src="${esc(u)}" alt="" decoding="async" />`).join('')}</div>` : '');
+        ((x.pouches || []).length ? `<div class="h2-pouches n${x.pouches.length} ${esc(x.pclass || '')}">${x.pouches.map((u) => `<img data-src="${esc(u)}" alt="" decoding="async" />`).join('')}</div>` : '');
       bg.appendChild(lay);
     });
     heroEl.style.setProperty('--h2-dur', DUR + 'ms');

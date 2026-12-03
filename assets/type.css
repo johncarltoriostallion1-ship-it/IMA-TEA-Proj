@@ -517,3 +517,12 @@ header.site .mnav-link::after{height:2px!important}
 .rv-warn{font-size:13px;line-height:1.5;background:#FFF6DD;border:1px solid #F0DDA4;color:#6B5313;border-radius:10px;padding:10px 12px}
 .rv-back2{display:block;width:100%;text-align:center;font-size:13px;font-weight:600;color:#14482B;padding:12px 0 0;text-decoration:underline}
 .done-rc{background:#F1F8EE;border-radius:10px;padding:10px 12px;color:#2E6B1E}
+
+/* Malunggay cup slide: single pouch tucked at the right edge, beside the cup */
+.h2-pouches.edge{right:2.5%;bottom:7%;height:66%}
+.hero2 .h2-bg .h2-pouches.edge img{transform:translateY(34px) rotate(4deg)}
+.hero2 .h2-bg .h2-alt.on .h2-pouches.edge img{transform:rotate(4deg);animation:pouchFloat 6s ease-in-out 1.8s infinite}
+@keyframes pouchFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@media (max-width:1280px) and (min-width:861px){.h2-pouches.edge{right:1.5%;height:50%}}
+@media (max-width:860px){.h2-pouches.edge{right:5%;bottom:15%;height:44%}}
+@media (prefers-reduced-motion:reduce){.hero2 .h2-bg .h2-alt.on .h2-pouches.edge img{animation:none}}
