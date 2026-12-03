@@ -318,7 +318,7 @@
   }
 
   /* ---------- Customer reviews (managed in admin → Website content → Reviews) ---------- */
-  const starRow = (n) => `<span class="rv-stars" aria-label="${n} out of 5 stars">${[1, 2, 3, 4, 5].map((k) => `<i class="${n >= k ? 'f' : n >= k - 0.5 ? 'h' : ''}" style="--d:${k * 0.16}s"><svg viewBox="0 0 24 24"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></i>`).join('')}</span>`;
+  const starRow = (n) => `<span class="rv-stars" aria-label="${n} out of 5 stars">${[1, 2, 3, 4, 5].map((k) => `<i class="${n >= k ? 'f' : n >= k - 0.5 ? 'h' : ''}" style="--d:${k * 0.16}s"><svg viewBox="0 0 24 24"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>${n >= k ? '' : n >= k - 0.5 ? '<svg class="hf" viewBox="0 0 24 24"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>' : ''}</i>`).join('')}</span>`;
   const reviewsEl = $('#reviewsBand');
   const allReviews = (C.testimonials || []).filter((r) => r && r.quote && r.name);
   const paintReviews = (el, list, title) => {
@@ -336,7 +336,7 @@
             ${r.benefit ? `<small class="tm-tag">${esc(r.benefit)}</small>` : ''}
             <blockquote>“${esc(r.quote)}”</blockquote>
             <cite>— ${esc(r.name)}${prod ? ` <span>| Review on ${esc(prod.name)}${prod.sub && prod.cat === 'tea' ? ' ' + esc(prod.sub.replace(/^with a hint of /i, '(') + (/^with a hint of /i.test(prod.sub) ? ')' : '')) : ''}</span>` : ''}</cite>
-            ${starRow(+r.rating || 5)}
+            <div class="tm-rate">${starRow(+r.rating || 5)}${+r.count ? `<span class="tm-count">${(+r.count).toLocaleString('en-PH')} 5-star reviews</span>` : ''}</div>
           </div></article>`;
       }).join('')}</div></div>`;
     el.hidden = false;

@@ -526,3 +526,10 @@ header.site .mnav-link::after{height:2px!important}
 @media (max-width:1280px) and (min-width:861px){.h2-pouches.edge{right:1.5%;height:50%}}
 @media (max-width:860px){.h2-pouches.edge{right:5%;bottom:15%;height:44%}}
 @media (prefers-reduced-motion:reduce){.hero2 .h2-bg .h2-alt.on .h2-pouches.edge img{animation:none}}
+
+/* review row: stars + review count, like the reference */
+.tm-rate{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tm-count{font-size:15px;color:#14201A}
+@media (max-width:860px){.tm-rate{justify-content:center}}
+.rv-stars i .hf{position:absolute;inset:0;clip-path:inset(0 50% 0 0);fill:#B8862E}
+.tm .rv-stars i .hf{fill:#9F1D1D}
