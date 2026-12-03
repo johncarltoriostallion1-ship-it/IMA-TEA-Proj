@@ -35,7 +35,7 @@ def header(active):
     def cls(name):
         return ' active' if name == active else ''
     return f'''<div class="announce">
-  <div class="container"><div class="msg" id="announce"><span class="on">Complimentary delivery within Metro Manila on orders above ₱1,500</span></div></div>
+  <div class="container"><div class="msg" id="announce"><span class="on">Free shipping on orders above ₱1,000 within Metro Manila</span></div></div>
 </div>
 
 <header class="site" id="header">
@@ -472,12 +472,12 @@ write('how-to-order.html', 'How to Order &amp; Pay — IMA Tea &amp; Co.', 'How 
 ''' + next_links(('shipping.html','Delivery','Shipping &amp; Returns','Delivery areas, timing and returns.'),('faq.html','Help','FAQ','Answers to common questions.'),('shop.html','Shop','Start Shopping','Browse all products.')) + NEWS)
 
 # ---------- Shipping & Returns ----------
-write('shipping.html', 'Shipping &amp; Returns — IMA Tea &amp; Co.', 'IMA Tea & Co. shipping: free Metro Manila delivery on orders ₱1,500+, nationwide shipping, and our returns policy.', 'contact',
-  page_hero('<a href="contact.html">Contact</a><span>/</span>Shipping &amp; Returns', 'Delivered <b>with care</b>', 'Free delivery within Metro Manila on orders ₱1,500 and above. Nationwide shipping to Luzon, Visayas and Mindanao.', 'SHIP') + f'''
+write('shipping.html', 'Shipping &amp; Returns — IMA Tea &amp; Co.', 'IMA Tea & Co. shipping: free Metro Manila delivery on orders ₱1,000+, nationwide shipping, and our returns policy.', 'contact',
+  page_hero('<a href="contact.html">Contact</a><span>/</span>Shipping &amp; Returns', 'Delivered <b>with care</b>', 'Free delivery within Metro Manila on orders ₱1,000 and above. Nationwide shipping to Luzon, Visayas and Mindanao.', 'SHIP') + f'''
 <section class="section">
   <div class="container">
     {sec_head('Delivery', 'Where we <em>deliver</em>')}
-    {cards([('METRO MANILA','Free over ₱1,500','Orders below ₱1,500 have a flat delivery fee, confirmed on Viber. Delivery takes 1–3 business days.'),('NATIONWIDE','Luzon, Visayas &amp; Mindanao','Shipping fees are confirmed by our team after you order. Delivery takes 3–7 business days.'),('CONFIRMED','Confirmed on Viber','We message you on Viber to confirm your order, delivery fee and schedule before we ship.')], 'policy-grid')}
+    {cards([('METRO MANILA','Free over ₱1,000','Orders below ₱1,000 have a flat delivery fee, confirmed on Viber. Delivery takes 1–3 business days.'),('NATIONWIDE','Luzon, Visayas &amp; Mindanao','Shipping fees are confirmed by our team after you order. Delivery takes 3–7 business days.'),('CONFIRMED','Confirmed on Viber','We message you on Viber to confirm your order, delivery fee and schedule before we ship.')], 'policy-grid')}
   </div>
 </section>
 <section class="section" style="background:var(--ivory)">
@@ -490,7 +490,7 @@ write('shipping.html', 'Shipping &amp; Returns — IMA Tea &amp; Co.', 'IMA Tea 
       <a href="contact.html" class="btn btn-emerald" style="margin-top:14px">Contact Us</a>
     </div>
     <div class="info-card reveal"><h3>Quick facts</h3><ul class="tick-list">
-      <li>Free Metro Manila delivery on orders ₱1,500+</li><li>Every order confirmed on Viber</li><li>Cash on Delivery or InstaPay QR</li><li>Report damaged items within 48 hours</li></ul></div>
+      <li>Free Metro Manila delivery on orders ₱1,000+</li><li>Every order confirmed on Viber</li><li>Cash on Delivery or InstaPay QR</li><li>Report damaged items within 48 hours</li></ul></div>
   </div>
 </section>
 ''' + next_links(('how-to-order.html','Ordering','How to Order &amp; Pay','Step-by-step ordering and payment.'),('faq.html','Help','FAQ','Answers to common questions.'),('contact.html','Talk to us','Contact Us','Call, text, Viber or email.')) + NEWS)
@@ -513,7 +513,7 @@ write('faq.html', 'FAQ — IMA Tea &amp; Co.', 'Frequently asked questions about
     ('Can I order in bulk or for my store?', 'Yes. Visit our <a href="wholesale.html">Wholesale &amp; Resellers</a> page and send us your inquiry.'),
   ]) + faq_group('Shipping', [
     ('Do you deliver nationwide?', 'Yes, to Luzon, Visayas and Mindanao. Shipping fees are confirmed by our team after you order.'),
-    ('Is delivery free?', 'Delivery is free within Metro Manila on orders ₱1,500 and above.'),
+    ('Is delivery free?', 'Delivery is free within Metro Manila on orders ₱1,000 and above.'),
     ('What if my order arrives damaged?', 'Message us on Viber within 48 hours with a photo and we’ll make it right. See <a href="shipping.html">Shipping &amp; Returns</a>.'),
   ]) + '''</div></section>
 <section class="section brew"><div class="container" style="text-align:center">''' + sec_head('Still have questions?', 'We’re happy to <em>help</em>', 'Call, text or message us on Viber, Monday to Saturday.', True) + '''<a href="contact.html" class="btn btn-gold">Contact Us</a></div></section>
@@ -632,6 +632,8 @@ PRODUCT = """
     <div id="productDetail"></div>
   </div>
 </section>
+
+<section class="section rv-band" id="reviewsBand" hidden></section>
 
 <section class="section" style="background:var(--ivory);padding-top:90px">
   <div class="container">

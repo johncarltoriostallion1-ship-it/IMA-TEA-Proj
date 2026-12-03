@@ -78,12 +78,18 @@
   }
   const setting = (path) => path.split('.').reduce((o, k) => (o || {})[k], SETTINGS);
   document.querySelectorAll('[data-set]').forEach((el) => { const v = setting(el.dataset.set); if (v) el.textContent = v; });
+  /* ---------- Announcement marquee ---------- */
+  const freeMinVal = () => +(setting('delivery.free_minimum') || 1000);
+  const pesoWhole = (n) => '₱' + Number(n).toLocaleString('en-PH');
+  document.querySelectorAll('[data-freemin]').forEach((el) => (el.textContent = pesoWhole(freeMinVal())));
   {
-    const el = document.querySelector('#announce span');
-    const list = ((setting('content.announcements') || []).filter(Boolean).length ? setting('content.announcements').filter(Boolean) : [setting('delivery.announcement')].filter(Boolean));
-    if (el && list.length) {
-      let k = 0; el.textContent = list[0]; el.style.transition = 'opacity .45s ease, transform .45s ease';
-      if (list.length > 1) setInterval(() => { el.style.opacity = 0; el.style.transform = 'translateY(-6px)'; setTimeout(() => { k = (k + 1) % list.length; el.textContent = list[k]; el.style.transform = 'translateY(6px)'; requestAnimationFrame(() => { el.style.opacity = 1; el.style.transform = 'none'; }); }, 450); }, 4500);
+    const box = document.querySelector('#announce');
+    const list = ((setting('content.announcements') || []).filter(Boolean).length ? setting('content.announcements').filter(Boolean) : [setting('delivery.announcement') || `Free shipping on orders above ${pesoWhole(freeMinVal())} within Metro Manila`].filter(Boolean));
+    if (box && list.length) {
+      const row = list.map((t) => `<span>${esc(t)}</span><i aria-hidden="true">✦</i>`).join('');
+      box.innerHTML = `<div class="mq" aria-label="${esc(list.join('. '))}"><div class="mq-track" aria-hidden="true">${row}${row}${row}${row}</div></div>`;
+      const tr = box.querySelector('.mq-track');
+      requestAnimationFrame(() => { const w = tr.scrollWidth / 4; tr.style.setProperty('--mq-w', w + 'px'); tr.style.animationDuration = Math.max(18, w / 45) + 's'; });
     }
   }
   document.querySelectorAll('[data-opt]').forEach((el) => { if (SETTINGS.contact && !setting(el.dataset.opt)) el.remove(); });
@@ -231,6 +237,126 @@
     }
   }
 
+  /* ---------- Hero banner slider (extra slides managed in admin → Website content) ---------- */
+  const UNS = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
+  const DEFAULT_SLIDES = [
+    { image: UNS('1790053101987-edded0e97537', 1920), image_m: UNS('1790053101987-edded0e97537', 900), pos: '60% 40%',
+      pouches: ['assets/p-vanilla-front.webp', 'assets/p-guyabano-front.webp'],
+      eyebrow: 'From the miracle tree', title: 'Pure malunggay,', title_em: 'brewed with care.',
+      text: 'Every IMA blend starts with real malunggay leaves. No added sugar, just a comforting cup you can enjoy hot or iced.', cta: 'Shop Herbal Teas', href: 'herbal-teas.html' },
+    { image: UNS('1571934811356-5cc061b6821f', 1920), image_m: UNS('1571934811356-5cc061b6821f', 900), pos: '50% 50%',
+      pouches: ['assets/p-pure-rice-front.webp', 'assets/p-rice-malunggay-front.webp'],
+      eyebrow: 'New · Caffeine-free', title: 'Rice Coffee,', title_em: 'all comfort, no caffeine.',
+      text: 'Roasted rice for a smooth, coffee-like cup any time of day. Choose Pure Rice or Rice Coffee with Malunggay.', cta: 'Shop Rice Coffee', href: 'rice-coffee.html' },
+    { image: UNS('1627435601361-ec25f5b1d0e5', 1920), image_m: UNS('1627435601361-ec25f5b1d0e5', 900), pos: '75% 50%',
+      pouches: ['assets/p-vanilla-front.webp'],
+      eyebrow: 'Free shipping', title: 'Free delivery', title_em: `on orders ${pesoWhole(freeMinVal())}+`,
+      text: 'Within Metro Manila. Pay by Cash on Delivery or InstaPay QR, and we confirm every order personally on Viber.', cta: 'Shop All Products', href: 'shop.html' },
+  ];
+  const heroEl = $('.hero2');
+  if (heroEl) {
+    const custom = (C.slides || []).filter((x) => x && x.image);
+    const extra = custom.length ? custom : DEFAULT_SLIDES;
+    const first = { eyebrow: $('#heroEyebrow')?.textContent, title: $('#heroTitle')?.textContent, title_em: $('#heroTitleEm')?.textContent, text: $('#heroText')?.textContent, cta: $('.h2-cta .btn')?.textContent, href: $('.h2-cta .btn')?.getAttribute('href') };
+    const slides = [first, ...extra];
+    const bg = heroEl.querySelector('.h2-bg');
+    const mob = matchMedia('(max-width:860px)').matches;
+    extra.forEach((x, k) => {
+      const lay = document.createElement('div'); lay.className = 'h2-alt'; lay.dataset.i = k + 1;
+      lay.innerHTML = `<img data-src="${esc(mob && x.image_m ? x.image_m : x.image)}" alt="" style="object-position:${esc(x.pos || '50% 50%')}" />` +
+        ((x.pouches || []).length ? `<div class="h2-pouches n${x.pouches.length}">${x.pouches.map((u) => `<img data-src="${esc(u)}" alt="" />`).join('')}</div>` : '');
+      bg.appendChild(lay);
+    });
+    const copy = heroEl.querySelector('.h2-copy');
+    const dots = document.createElement('div'); dots.className = 'h2-dots';
+    dots.innerHTML = slides.map((_, k) => `<button aria-label="Slide ${k + 1}" class="${k ? '' : 'on'}"><i></i></button>`).join('');
+    heroEl.appendChild(dots);
+    let cur = 0, timer;
+    const load = (k) => $$(`.h2-alt[data-i="${k}"] img[data-src]`, bg).forEach((i) => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+    const show = (k) => {
+      if (k === cur) return;
+      load(k); load((k + 1) % slides.length);
+      const x = slides[k];
+      $$('.h2-alt', bg).forEach((l) => l.classList.toggle('on', +l.dataset.i === k));
+      copy.classList.add('swap');
+      setTimeout(() => {
+        $('#heroEyebrow').textContent = x.eyebrow || ''; $('#heroTitle').textContent = x.title || ''; $('#heroTitleEm').textContent = x.title_em || '';
+        $('#heroText').textContent = x.text || ''; const b = $('.h2-cta .btn'); if (b) { b.textContent = x.cta || 'Shop Now'; b.setAttribute('href', x.href || 'shop.html'); }
+        copy.classList.remove('swap');
+      }, 450);
+      $$('button', dots).forEach((d, j) => d.classList.toggle('on', j === k));
+      cur = k;
+    };
+    const next = () => show((cur + 1) % slides.length);
+    const play = () => { clearInterval(timer); timer = setInterval(next, 6500); };
+    dots.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { show([...dots.children].indexOf(b)); play(); } });
+    let sx = null;
+    heroEl.addEventListener('touchstart', (e) => (sx = e.touches[0].clientX), { passive: true });
+    heroEl.addEventListener('touchend', (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) { show((cur + (dx < 0 ? 1 : slides.length - 1)) % slides.length); play(); } sx = null; });
+    heroEl.addEventListener('mouseenter', () => clearInterval(timer)); heroEl.addEventListener('mouseleave', play);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { setTimeout(() => load(1), 2500); play(); }
+  }
+
+  /* ---------- Customer reviews (managed in admin → Website content → Reviews) ---------- */
+  const starRow = (n) => `<span class="rv-stars" aria-label="${n} out of 5 stars">${[1, 2, 3, 4, 5].map((k) => `<i class="${n >= k ? 'f' : n >= k - 0.5 ? 'h' : ''}" style="--d:${k * 0.16}s"><svg viewBox="0 0 24 24"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></i>`).join('')}</span>`;
+  const reviewsEl = $('#reviewsBand');
+  const allReviews = (C.testimonials || []).filter((r) => r && r.quote && r.name);
+  const paintReviews = (el, list, title) => {
+    if (!el || !list.length) return;
+    const avg = list.reduce((n, r) => n + (+r.rating || 5), 0) / list.length;
+    el.innerHTML = `<div class="container">
+      <div class="section-head reveal"><div class="eyebrow">Customer stories</div><h2 class="h-serif">${title}</h2>
+        <p class="rv-avg">${starRow(Math.round(avg * 2) / 2)}<b>${avg.toFixed(1)}</b> from ${list.length} customer review${list.length === 1 ? '' : 's'}</p></div>
+      <div class="tm-list">${list.map((r, i) => {
+        const prod = PRODUCTS.find((p) => p.id === r.product);
+        const ini = String(r.name).trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+        return `<article class="tm" style="--i:${i}">
+          <div class="tm-ph">${r.photo ? `<img src="${esc(r.photo)}" alt="${esc(r.name)}" loading="lazy" />` : `<span>${esc(ini)}</span>`}</div>
+          <div class="tm-body">
+            ${r.benefit ? `<small class="tm-tag">${esc(r.benefit)}</small>` : ''}
+            <blockquote>“${esc(r.quote)}”</blockquote>
+            <cite>— ${esc(r.name)}${prod ? ` <span>| Review on ${esc(prod.name)}${prod.sub && prod.cat === 'tea' ? ' ' + esc(prod.sub.replace(/^with a hint of /i, '(') + (/^with a hint of /i.test(prod.sub) ? ')' : '')) : ''}</span>` : ''}</cite>
+            ${starRow(+r.rating || 5)}
+          </div></article>`;
+      }).join('')}</div></div>`;
+    el.hidden = false;
+    const tio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); tio.unobserve(e.target); } }), { threshold: 0.25 });
+    $$('.tm, .section-head', el).forEach((t) => tio.observe(t));
+  };
+  {
+    const pid = $('#productDetail') ? new URLSearchParams(location.search).get('id') : null;
+    const mine = pid ? allReviews.filter((r) => r.product === pid) : [];
+    paintReviews(reviewsEl, mine.length ? mine : allReviews, mine.length ? 'What customers <em>say</em>' : 'Loved by our <em>customers</em>');
+  }
+
+  /* ---------- Educational videos (load only when tapped) ---------- */
+  const DEFAULT_VIDEOS = [
+    { url: 'https://www.youtube.com/watch?v=3Wpm2udd5aQ', title: 'Malunggay: health benefits explained', by: 'MedikoPh' },
+    { url: 'https://www.youtube.com/watch?v=n0SLWX31U7k', title: 'What moringa does for the body, from a doctor', by: 'Leonid Kim MD' },
+    { url: 'https://www.youtube.com/watch?v=4WSJDhjgA4o', title: 'Health benefits of moringa (malunggay)', by: 'Dr Mike Manio' },
+    { url: 'https://www.youtube.com/watch?v=9jHgSNBYaaU', title: 'Kapeng bigas: the rice coffee alternative', by: 'UNTV News' },
+  ];
+  const ytId = (u) => (String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || [])[1];
+  const videosEl = $('#videosBand');
+  const vids = ((C.videos || []).filter((v) => v && v.url).length ? C.videos.filter((v) => v && v.url) : DEFAULT_VIDEOS).slice(0, 6);
+  if (videosEl && vids.length) {
+    videosEl.innerHTML = `<div class="container">
+      <div class="section-head reveal"><div class="eyebrow">Learn</div><h2 class="h-serif">Good to <em>know</em></h2><p>Short videos about malunggay and rice coffee. Tap to play.</p></div>
+      <div class="vd-grid">${vids.map((v, i) => { const id = ytId(v.url); const fb = /facebook\.com|fb\.watch/.test(v.url);
+        return `<div class="vd reveal" style="transition-delay:${i * 0.12}s"><button class="vd-play" data-yt="${id || ''}" data-fb="${fb ? esc(v.url) : ''}" aria-label="Play: ${esc(v.title || 'video')}">
+          ${id ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" />` : `<span class="vd-ph"></span>`}
+          <span class="vd-btn"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
+          <div class="vd-meta"><b>${esc(v.title || 'Watch video')}</b>${v.by ? `<small>${esc(v.by)}</small>` : ''}</div></div>`; }).join('')}</div>
+      <p class="vd-note">Videos are from independent sources and are for general information only. They are not medical advice.</p></div>`;
+    videosEl.hidden = false;
+    videosEl.addEventListener('click', (e) => {
+      const b = e.target.closest('.vd-play'); if (!b) return;
+      const src = b.dataset.yt ? `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1`
+        : `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(b.dataset.fb)}&show_text=false&autoplay=1`;
+      b.outerHTML = `<div class="vd-frame"><iframe src="${src}" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+    });
+  }
+
   /* ---------- Category pages ---------- */
   const catGrid = $('#catGrid');
   if (catGrid) catGrid.innerHTML = PRODUCTS.filter((p) => p.cat === catGrid.dataset.cat).map(card).join('');
@@ -260,37 +386,6 @@
     const d = Object.fromEntries(new FormData(f).entries()), to = setting('contact.email') || 'imateaco@gmail.com';
     location.href = `mailto:${to}?subject=${encodeURIComponent((f.dataset.subject || 'Inquiry') + ' — IMA Tea & Co. website')}&body=${encodeURIComponent(Object.entries(d).filter(([, v]) => String(v).trim()).map(([k, v]) => `${k}: ${v}`).join('\n'))}`;
   }));
-
-  /* ---------- Reviews (product page) ---------- */
-  const stars = (n, cls = '') => `<span class="stars ${cls}" aria-label="${n} out of 5">${[1, 2, 3, 4, 5].map((k) => `<i class="${k <= Math.round(n) ? 'on' : ''}">★</i>`).join('')}</span>`;
-  const loadReviews = async (pid) => {
-    const box = $('#reviews'); if (!box) return;
-    let list = [];
-    try { const r = await sbFetch(`/rest/v1/reviews?select=name,rating,body,created_at&product_id=eq.${encodeURIComponent(pid)}&status=eq.approved&order=created_at.desc`); if (r.ok) list = await r.json(); } catch (e) {}
-    const avg = list.length ? list.reduce((n, x) => n + x.rating, 0) / list.length : 0;
-    const p = PRODUCTS.find((x) => x.id === pid) || {};
-    box.innerHTML = `
-      <div class="rv-head reveal in"><div><div class="eyebrow">Reviews</div><h2 class="h-serif">What customers <em>say</em></h2></div>
-        <div class="rv-sum">${list.length ? `<b>${avg.toFixed(1)}</b>${stars(avg)}<span>${list.length} review${list.length > 1 ? 's' : ''}</span>` : '<span>No reviews yet. Be the first to share your experience.</span>'}</div></div>
-      <div class="rv-grid">
-        <div class="rv-list">${list.map((x) => `<article class="rv"><div class="rv-top">${stars(x.rating)}<small>${new Date(x.created_at).toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' })}</small></div><p>${esc(x.body)}</p><b>${esc(x.name)}</b></article>`).join('') || '<div class="rv-empty">Tried our ' + esc(p.name || 'tea') + '? Tell others what you think.</div>'}</div>
-        <form class="rv-form" id="rvForm"><h3>Write a review</h3>
-          <div class="rv-rate" role="radiogroup" aria-label="Your rating">${[5, 4, 3, 2, 1].map((n) => `<input type="radio" name="rating" id="rv${n}" value="${n}" ${n === 5 ? 'checked' : ''} /><label for="rv${n}" title="${n} star${n > 1 ? 's' : ''}">★</label>`).join('')}</div>
-          <div class="field"><label for="rvName">Your name</label><input id="rvName" name="name" required maxlength="80" /></div>
-          <div class="field"><label for="rvBody">Your review</label><textarea id="rvBody" name="body" required minlength="3" maxlength="2000" rows="4" placeholder="How did you enjoy it?"></textarea></div>
-          <button class="btn btn-emerald" type="submit">Submit Review</button>
-          <p class="rv-note">Reviews are checked by our team before they appear.</p></form>
-      </div>`;
-    $('#rvForm').addEventListener('submit', async (e) => {
-      e.preventDefault(); const d = Object.fromEntries(new FormData(e.target).entries()), b = e.target.querySelector('button');
-      b.disabled = true; b.textContent = 'Sending…';
-      try {
-        const r = await sbFetch('/rest/v1/reviews', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ product_id: pid, name: d.name.trim(), rating: +d.rating, body: d.body.trim() }) });
-        if (!r.ok) throw new Error();
-        e.target.innerHTML = '<h3>Thank you!</h3><p class="rv-note">Your review was sent and will appear once our team approves it.</p>';
-      } catch (err) { b.disabled = false; b.textContent = 'Submit Review'; showToast('Sorry, your review could not be sent. Please try again.'); }
-    });
-  };
 
   /* ---------- Shop page ---------- */
   const shopGrid = $('#shopGrid'), filter = $('#shopFilter');
@@ -391,7 +486,7 @@
           <div class="pp2-packs" id="ppPacks" role="radiogroup" aria-label="Pack size"></div>
         </div>
         <div class="pp2-buy" id="ppBuy"></div>
-        <ul class="pp2-trust"><li>Nationwide shipping</li><li>Free delivery ₱1,500+ (Metro Manila)</li><li>No added sugar</li></ul>
+        <ul class="pp2-trust"><li>Nationwide shipping</li><li>Free delivery ${pesoWhole(freeMinVal())}+ (Metro Manila)</li><li>No added sugar</li></ul>
         <div class="pp-acc pp2-acc" id="ppAcc"></div>
       </div>
       <div class="pp2-gallery">
@@ -418,7 +513,7 @@
   const PAY = { cod: ['Cash on Delivery', 'Pay when your order arrives'], bank: ['InstaPay QR', 'Scan with GCash, Maya or any bank app'], gcash: ['GCash', 'Send to our GCash number'], maya: ['Maya', 'Pay via Maya'] };
   const QR = setting('payments.qr_image') || 'assets/qr-instapay.png';
   const QR2 = setting('payments.qr2_image'), QR2L = setting('payments.qr2_label') || 'Second QR';
-  const qrBox = (amt) => `<div class="qr-box"><img src="${esc(QR)}" alt="IMA Tea & Co. InstaPay QR code" /><div><b>Scan to pay${amt ? ' ' + money(amt) : ''}</b><p>Open GCash, Maya or your bank app, choose <em>Scan QR</em>, then send us a screenshot of your receipt on Viber.</p><a href="${esc(QR)}" download="IMA-Tea-InstaPay-QR" class="qr-dl">Save QR image</a></div></div>` + (QR2 ? `<div class="qr-box"><img src="${esc(QR2)}" alt="${esc(QR2L)} QR code" /><div><b>Or scan: ${esc(QR2L)}</b><a href="${esc(QR2)}" download="IMA-Tea-QR-2" class="qr-dl">Save QR image</a></div></div>` : '');
+  const qrBox = (amt) => `<div class="qr-box"><img src="${esc(QR)}" alt="IMA Tea & Co. InstaPay QR code" /><div><b>Scan to pay${amt ? ' ' + money(amt) : ''}</b><p>Open GCash, Maya or your bank app, choose <em>Scan QR</em>, pay the total, then upload a screenshot of your receipt below.</p><a href="${esc(QR)}" download="IMA-Tea-InstaPay-QR" class="qr-dl">Save QR image</a></div></div>` + (QR2 ? `<div class="qr-box"><img src="${esc(QR2)}" alt="${esc(QR2L)} QR code" /><div><b>Or scan: ${esc(QR2L)}</b><a href="${esc(QR2)}" download="IMA-Tea-QR-2" class="qr-dl">Save QR image</a></div></div>` : '');
   const pays = Object.keys(PAY).filter((k) => (SETTINGS.payments ? SETTINGS.payments[k] : k === 'cod' || k === 'bank'));
   const IC = {
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg>',
@@ -448,7 +543,7 @@
     if (a) { e.preventDefault(); openCart(); }
   });
 
-  const freeMin = () => +(setting('delivery.free_minimum') || 1500);
+  const freeMin = () => freeMinVal();
   const paintBag = () => {
     const bag = $('#cdBag');
     const n = cartCount(), tot = cartTotal(), left = Math.max(0, freeMin() - tot), pct = Math.min(100, (tot / freeMin()) * 100);
@@ -489,62 +584,184 @@
     }
   });
 
+  const PROVINCES = ['Metro Manila','Abra','Agusan del Norte','Agusan del Sur','Aklan','Albay','Antique','Apayao','Aurora','Basilan','Bataan','Batanes','Batangas','Benguet','Biliran','Bohol','Bukidnon','Bulacan','Cagayan','Camarines Norte','Camarines Sur','Camiguin','Capiz','Catanduanes','Cavite','Cebu','Cotabato','Davao de Oro','Davao del Norte','Davao del Sur','Davao Occidental','Davao Oriental','Dinagat Islands','Eastern Samar','Guimaras','Ifugao','Ilocos Norte','Ilocos Sur','Iloilo','Isabela','Kalinga','La Union','Laguna','Lanao del Norte','Lanao del Sur','Leyte','Maguindanao del Norte','Maguindanao del Sur','Marinduque','Masbate','Misamis Occidental','Misamis Oriental','Mountain Province','Negros Occidental','Negros Oriental','Northern Samar','Nueva Ecija','Nueva Vizcaya','Occidental Mindoro','Oriental Mindoro','Palawan','Pampanga','Pangasinan','Quezon','Quirino','Rizal','Romblon','Samar','Sarangani','Siquijor','Sorsogon','South Cotabato','Southern Leyte','Sultan Kudarat','Sulu','Surigao del Norte','Surigao del Sur','Tarlac','Tawi-Tawi','Zambales','Zamboanga del Norte','Zamboanga del Sur','Zamboanga Sibugay'];
+  let coDraft = (() => { try { return JSON.parse(localStorage.getItem('imaCustomer')) || {}; } catch (e) { return {}; } })();
+  let receiptFile = null;
+  const phDigits = (v) => { let d = String(v || '').replace(/\D/g, ''); if (d.startsWith('63')) d = '0' + d.slice(2); else if (d.startsWith('9')) d = '0' + d; return d; };
+  const phFormat = (d) => [d.slice(0, 4), d.slice(4, 7), d.slice(7, 11), d.slice(11)].filter(Boolean).join(' ');
+  const phCheck = (v) => {
+    const d = phDigits(v);
+    if (!d) return ['', ''];
+    if (!d.startsWith('09')) return ['bad', 'Mobile numbers start with 09, e.g. 0917 123 4567.'];
+    if (d.length < 11) return ['bad', `Number is too short: ${d.length} of 11 digits.`];
+    if (d.length > 11) return ['bad', `Number is too long: ${d.length} digits. It should be 11.`];
+    return ['ok', 'Looks good. We’ll confirm your order on Viber.'];
+  };
+  const fl = (name, label, o = {}) => `<div class="fl${o.cls ? ' ' + o.cls : ''}" data-f="${name}">
+      <input id="co-${name}" name="${name}" placeholder=" " ${o.type ? `type="${o.type}"` : ''} ${o.attrs || ''} value="${esc(coDraft[name] || '')}" />
+      <label for="co-${name}">${label}</label>${o.tip ? `<span class="fl-tip" tabindex="0" aria-label="${esc(o.tip)}" data-tip="${esc(o.tip)}">?</span>` : ''}<p class="fl-msg"></p></div>`;
+  const fileExt = (f) => (f.type === 'application/pdf' ? 'pdf' : f.type === 'image/png' ? 'png' : f.type === 'image/webp' ? 'webp' : /heic|heif/.test(f.type) ? 'heic' : 'jpg');
+  const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => { const r = (Math.random() * 16) | 0; return (c === 'x' ? r : (r & 3) | 8).toString(16); }));
+  const shrink = (file) => new Promise((res) => {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return res(file);
+    const img = new Image();
+    img.onload = () => { const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); c.toBlob((b) => res(b && b.size < file.size ? new File([b], 'receipt.jpg', { type: 'image/jpeg' }) : file), 'image/jpeg', 0.85); URL.revokeObjectURL(img.src); };
+    img.onerror = () => res(file); img.src = URL.createObjectURL(file);
+  });
+  const uploadReceipt = async (file) => {
+    const f = await shrink(file), path = `r/${uuid()}.${fileExt(f)}`;
+    const r = await fetch(`${SB.url}/storage/v1/object/receipts/${path}`, { method: 'POST', headers: { apikey: SB.key, Authorization: 'Bearer ' + SB.key, 'Content-Type': f.type || 'application/octet-stream', 'x-upsert': 'false' }, body: f });
+    if (!r.ok) throw new Error('We couldn’t upload your receipt. Please check your connection and try again.');
+    return path;
+  };
+
   const paintCheckout = () => {
+    const prov = coDraft.region || 'Metro Manila';
     $('#cdCheckout').innerHTML = `
       <header class="cd-head"><button class="cd-back" id="cdBack" aria-label="Back to bag">${IC.back}</button><div><h3>Checkout</h3><small>${cartCount()} item${cartCount() === 1 ? '' : 's'} · ${money(cartTotal())}</small></div><button class="cd-x" data-close aria-label="Close">${IC.x}</button></header>
-      <form class="cd-body cd-form" id="coForm">
+      <form class="cd-body cd-form co2" id="coForm" novalidate>
         <div class="cd-mini">${cart.map((i) => `<div><span class="cd-mini-img">${i.img ? `<img src="${i.img}" alt="" />` : ''}<em>${i.qty}</em></span><p>${esc(i.name)}<small>${i.bags} tea bags</small></p><b>${money(i.price * i.qty)}</b></div>`).join('')}</div>
-        <h4 class="cd-sec">Delivery details</h4>
-        <div class="field"><label for="co-name">Full name</label><input id="co-name" name="name" required autocomplete="name" /></div>
-        <div class="f-row">
-          <div class="field"><label for="co-phone">Mobile / Viber</label><input id="co-phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="09XX XXX XXXX" /></div>
-          <div class="field"><label for="co-email">Email (optional)</label><input id="co-email" name="email" type="email" autocomplete="email" /></div>
+        <h4 class="co-h">Contact</h4>
+        ${fl('email', 'Email (optional, for order updates)', { type: 'email', attrs: 'autocomplete="email" inputmode="email"' })}
+        <label class="co-chk"><input type="checkbox" name="marketing" ${coDraft.marketing === false ? '' : 'checked'} /><i></i>Email me with discounts, promos, and news</label>
+        <h4 class="co-h">Delivery</h4>
+        <div class="fl fl-sel"><select id="co-country" name="country" disabled><option>Philippines</option></select><label for="co-country">Country/Region</label></div>
+        <div class="co-row">${fl('first_name', 'First name', { attrs: 'autocomplete="given-name"' })}${fl('last_name', 'Last name', { attrs: 'autocomplete="family-name"' })}</div>
+        ${fl('address', 'Address (house no., street)', { attrs: 'autocomplete="address-line1"' })}
+        <div class="co-row">${fl('apartment', 'Apartment, suite, etc. (optional)', { attrs: 'autocomplete="address-line2"' })}${fl('barangay', 'Barangay')}</div>
+        <div class="co-row">${fl('postal', 'Postal code (optional)', { attrs: 'autocomplete="postal-code" inputmode="numeric" maxlength="4"' })}${fl('city', 'City / Municipality', { attrs: 'autocomplete="address-level2"' })}</div>
+        <div class="fl fl-sel" data-f="region"><select id="co-region" name="region" autocomplete="address-level1">${PROVINCES.map((p) => `<option ${p === prov ? 'selected' : ''}>${p}</option>`).join('')}</select><label for="co-region">Region / Province</label><p class="fl-msg"></p></div>
+        ${fl('phone', 'Mobile / Viber number', { type: 'tel', attrs: 'autocomplete="tel" inputmode="tel" maxlength="17"', tip: 'We’ll message you on Viber to confirm your order and delivery fee.' })}
+        <label class="co-chk"><input type="checkbox" name="save" ${coDraft.save ? 'checked' : ''} /><i></i>Save this information for next time</label>
+        <h4 class="co-h">Payment</h4>
+        <div class="co-pay">${pays.map((k, i) => `<label class="opt ${(coDraft.payment_method || pays[0]) === k ? 'on' : ''}"><input type="radio" name="payment_method" value="${k}" ${(coDraft.payment_method || pays[0]) === k ? 'checked' : ''} /><i class="dot"></i><span class="t"><b>${PAY[k][0]}</b><small>${PAY[k][1]}</small></span></label>`).join('')}</div>
+        <div id="coQr" class="cd-qr">${qrBox(cartTotal())}
+          <div class="rc-up" data-f="receipt">
+            <input type="file" id="coReceipt" accept="image/*,application/pdf" hidden />
+            <label for="coReceipt" class="rc-drop" id="rcDrop">
+              <span class="rc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+              <span class="rc-t"><b>Upload your payment receipt</b><small>Screenshot or photo of your successful payment · required for QR</small></span>
+            </label>
+            <p class="fl-msg"></p>
+          </div>
         </div>
-        <div class="field"><label for="co-address">Complete address</label><textarea id="co-address" name="address" required rows="2" autocomplete="street-address" placeholder="House no., street, barangay"></textarea></div>
-        <div class="field"><label for="co-city">City / Province</label><input id="co-city" name="city" required /></div>
-        <h4 class="cd-sec">Payment</h4>
-        <div class="co-pay">${pays.map((k, i) => `<label class="opt ${i ? '' : 'on'}"><input type="radio" name="payment_method" value="${k}" ${i ? '' : 'checked'} /><i class="dot"></i><span class="t"><b>${PAY[k][0]}</b><small>${PAY[k][1]}${k === 'gcash' && setting('payments.gcash_number') ? ': ' + esc(setting('payments.gcash_number')) : ''}</small></span></label>`).join('')}</div>
-        <div id="coQr" class="cd-qr ${pays[0] === 'bank' ? 'show' : ''}">${qrBox(cartTotal())}</div>
-        <div class="field"><label for="co-notes">Notes (optional)</label><input id="co-notes" name="notes" placeholder="Landmark, delivery time, etc." /></div>
+        ${fl('notes', 'Notes for delivery (optional)', { attrs: 'maxlength="300"' })}
       </form>
       <footer class="cd-foot">
         <div class="cd-sum"><span>Total</span><b>${money(cartTotal())}</b></div>
-        <p class="cd-fine">We’ll message you on Viber to confirm your order and delivery fee.</p>
-        <button class="btn btn-gold cd-go" type="submit" form="coForm" id="coBtn">Place Order · ${money(cartTotal())}</button>
+        <p class="cd-fine">Delivery fee (if any) is confirmed on Viber. Free within Metro Manila on orders ${pesoWhole(freeMinVal())}+.</p>
+        <button class="btn btn-gold cd-go" type="submit" form="coForm" id="coBtn">Review Order · ${money(cartTotal())}</button>
       </footer>`;
+    const form = $('#coForm');
+    const payNow = () => new FormData(form).get('payment_method');
+    const syncPay = () => { $$('.co-pay .opt', form).forEach((o) => o.classList.toggle('on', o.querySelector('input').checked)); $('#coQr').classList.toggle('show', payNow() === 'bank'); };
+    syncPay();
     $('#cdBack').onclick = () => { paintBag(); setStep(0); };
-    $$('#cdCheckout .co-pay .opt').forEach((l) => l.addEventListener('change', () => {
-      $$('#cdCheckout .co-pay .opt').forEach((o) => o.classList.toggle('on', o.querySelector('input').checked));
-      $('#coQr').classList.toggle('show', new FormData($('#coForm')).get('payment_method') === 'bank');
-    }));
-    $('#coForm').addEventListener('submit', placeOrder);
+    $$('.co-pay .opt', form).forEach((l) => l.addEventListener('change', () => { syncPay(); coDraft.payment_method = payNow(); }));
+    const setMsg = (f, state, msg) => { const w = form.querySelector(`[data-f="${f}"]`); if (!w) return; w.classList.toggle('err', state === 'bad'); w.classList.toggle('ok', state === 'ok'); const m = w.querySelector('.fl-msg'); if (m) m.textContent = msg || ''; };
+    const ph = $('#co-phone');
+    const phoneLive = () => { const d = phDigits(ph.value); ph.value = phFormat(d.slice(0, 13)); const [st, msg] = phCheck(ph.value); setMsg('phone', st, msg); };
+    ph.addEventListener('input', phoneLive); if (ph.value) phoneLive();
+    form.addEventListener('input', (e) => { const t = e.target; if (!t.name) return; coDraft[t.name] = t.type === 'checkbox' ? t.checked : t.value; if (t.name !== 'phone') { const w = t.closest('[data-f]'); if (w && w.classList.contains('err') && t.value.trim()) setMsg(t.name, '', ''); } });
+    form.addEventListener('change', (e) => { const t = e.target; if (t.name === 'region') coDraft.region = t.value; });
+    const showReceipt = () => {
+      const d = $('#rcDrop');
+      if (!receiptFile) { d.classList.remove('has'); d.querySelector('.rc-t').innerHTML = '<b>Upload your payment receipt</b><small>Screenshot or photo of your successful payment · required for QR</small>'; return; }
+      d.classList.add('has');
+      const isImg = receiptFile.type.startsWith('image/') && !/heic|heif/.test(receiptFile.type);
+      d.querySelector('.rc-t').innerHTML = `${isImg ? `<img src="${URL.createObjectURL(receiptFile)}" alt="" />` : ''}<b>Receipt added ✓</b><small>${esc(receiptFile.name)} · tap to change</small>`;
+      setMsg('receipt', '', '');
+    };
+    $('#coReceipt').addEventListener('change', (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      if (f.size > 12 * 1024 * 1024) { setMsg('receipt', 'bad', 'That file is too large. Please upload a screenshot under 12 MB.'); return; }
+      receiptFile = f; showReceipt();
+    });
+    showReceipt();
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = Object.fromEntries(new FormData(form).entries());
+      v.region = $('#co-region').value;
+      const req = [['first_name', 'Please enter your first name.'], ['last_name', 'Please enter your last name.'], ['address', 'Please enter your house no. and street.'], ['barangay', 'Please enter your barangay.'], ['city', 'Please enter your city or municipality.']];
+      let firstBad = null;
+      req.forEach(([k, msg]) => { if (!String(v[k] || '').trim()) { setMsg(k, 'bad', msg); firstBad = firstBad || k; } else setMsg(k, '', ''); });
+      if (v.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) { setMsg('email', 'bad', 'Please check your email address.'); firstBad = firstBad || 'email'; } else setMsg('email', '', '');
+      const [pst, pmsg] = phCheck(v.phone);
+      if (pst !== 'ok') { setMsg('phone', 'bad', pmsg || 'Please enter your mobile number (11 digits).'); firstBad = firstBad || 'phone'; }
+      if (v.payment_method === 'bank' && !receiptFile) { setMsg('receipt', 'bad', 'Please upload your payment receipt to continue.'); firstBad = firstBad || 'receipt'; }
+      if (firstBad) { const w = form.querySelector(`[data-f="${firstBad}"]`); w.scrollIntoView({ behavior: 'smooth', block: 'center' }); const inp = w.querySelector('input:not([type=file]),select'); if (inp) setTimeout(() => inp.focus({ preventScroll: true }), 350); return; }
+      openReview(v);
+    });
   };
 
-  const placeOrder = async (e) => {
-    e.preventDefault();
-    const f = new FormData(e.target), btn = $('#coBtn');
-    const customer = Object.fromEntries(f.entries());
-    btn.disabled = true; btn.innerHTML = '<span class="cd-spin"></span> Placing order…';
+  const openReview = (v) => {
+    const panel = $('#cdCheckout');
+    const ph = phFormat(phDigits(v.phone));
+    const addr = [v.address, v.apartment, v.barangay ? 'Brgy. ' + v.barangay.replace(/^(brgy\.?|barangay)\s*/i, '') : ''].filter((x) => String(x || '').trim()).join(', ');
+    const city = [v.city, v.region, v.postal].filter((x) => String(x || '').trim()).join(', ');
+    const rv = document.createElement('div'); rv.className = 'co-review'; rv.id = 'coReview';
+    rv.innerHTML = `
+      <header class="cd-head"><button class="cd-back" id="rvBack" aria-label="Edit details">${IC.back}</button><div><h3>Check your details</h3><small>Please review before placing your order</small></div></header>
+      <div class="cd-body">
+        <div class="rv-card"><div class="rv-h"><b>Deliver to</b><button type="button" class="rv-edit" data-edit>Edit</button></div>
+          <p><b>${esc(v.first_name)} ${esc(v.last_name)}</b><br>${esc(addr)}<br>${esc(city)}<br>Philippines</p></div>
+        <div class="rv-card"><div class="rv-h"><b>Contact</b><button type="button" class="rv-edit" data-edit>Edit</button></div>
+          <p>📱 <b>${esc(ph)}</b> <small>(Viber)</small>${v.email ? `<br>✉️ ${esc(v.email)}` : ''}</p></div>
+        <div class="rv-card"><div class="rv-h"><b>Payment</b><button type="button" class="rv-edit" data-edit>Edit</button></div>
+          <p>${esc(PAY[v.payment_method][0])}${v.payment_method === 'bank' ? ` · <span class="rv-okay">Receipt attached ✓</span>` : ''}</p>
+          ${v.payment_method === 'bank' && receiptFile && receiptFile.type.startsWith('image/') && !/heic|heif/.test(receiptFile.type) ? `<img class="rv-rc" src="${URL.createObjectURL(receiptFile)}" alt="Your receipt" />` : ''}</div>
+        <div class="rv-card"><div class="rv-h"><b>Your order</b></div>
+          ${cart.map((i) => `<div class="rv-line"><span>${i.qty}× ${esc(i.name)} <small>· ${i.bags} bags</small></span><b>${money(i.price * i.qty)}</b></div>`).join('')}
+          ${v.notes ? `<p class="rv-note2"><b>Notes:</b> ${esc(v.notes)}</p>` : ''}</div>
+        <p class="rv-warn">Is your mobile number correct? We’ll use <b>${esc(ph)}</b> to confirm your order on Viber.</p>
+      </div>
+      <footer class="cd-foot">
+        <div class="cd-sum"><span>Total</span><b>${money(cartTotal())}</b></div>
+        <button class="btn btn-gold cd-go" id="rvGo">Confirm &amp; Place Order</button>
+        <button class="rv-back2" type="button" data-edit>Edit details</button>
+      </footer>`;
+    panel.appendChild(rv);
+    requestAnimationFrame(() => rv.classList.add('on'));
+    const close = () => { rv.classList.remove('on'); setTimeout(() => rv.remove(), 300); };
+    $('#rvBack', rv).onclick = close; $$('[data-edit]', rv).forEach((b) => (b.onclick = close));
+    $('#rvGo', rv).onclick = () => placeOrder(v, { addr, city, ph }, $('#rvGo', rv));
+  };
+
+  const placeOrder = async (v, x, btn) => {
+    btn.disabled = true;
     try {
+      let receipt_path = null;
+      if (v.payment_method === 'bank') { btn.innerHTML = '<span class="cd-spin"></span> Uploading receipt…'; receipt_path = await uploadReceipt(receiptFile); }
+      btn.innerHTML = '<span class="cd-spin"></span> Placing order…';
+      const customer = {
+        name: `${v.first_name.trim()} ${v.last_name.trim()}`, phone: x.ph, email: (v.email || '').trim(), address: x.addr, city: x.city,
+        notes: (v.notes || '').trim(), payment_method: v.payment_method, receipt_path,
+        delivery: { first_name: v.first_name, last_name: v.last_name, address: v.address, apartment: v.apartment || '', barangay: v.barangay, postal: v.postal || '', city: v.city, region: v.region, country: 'Philippines', marketing: v.marketing ? 'yes' : 'no' },
+      };
       const r = await sbFetch('/rest/v1/rpc/place_order', { method: 'POST', body: JSON.stringify({ customer, cart: cart.map((i) => ({ product_id: i.id, bags: i.bags, qty: i.qty })) }) });
       const d = await r.json();
       if (!r.ok) throw new Error(d.message || 'Something went wrong.');
       px('track', 'Purchase', { value: +d.subtotal, currency: 'PHP', content_ids: cart.map((i) => i.id), content_type: 'product', num_items: cart.reduce((n, i) => n + i.qty, 0) }, { eventID: 'order-' + d.order_no });
+      try {
+        if (v.save) localStorage.setItem('imaCustomer', JSON.stringify({ ...v, notes: '', save: true }));
+        else localStorage.removeItem('imaCustomer');
+      } catch (e) {}
+      coDraft = v.save ? { ...v, notes: '' } : {}; receiptFile = null;
       cart = []; saveCart(); paintCart();
       const viber = setting('contact.viber') || '';
       $('#cdCheckout').innerHTML = `
         <header class="cd-head"><div><h3>Order placed</h3><small>Order #${d.order_no}</small></div><button class="cd-x" data-close aria-label="Close">${IC.x}</button></header>
         <div class="cd-body cd-done">
           <div class="cd-check"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
-          <h4>Thank you, ${esc(customer.name.split(' ')[0])}!</h4>
+          <h4>Thank you, ${esc(v.first_name.trim())}!</h4>
           <p>Your order <b>#${d.order_no}</b> (${money(+d.subtotal)}) has been received.</p>
-          <p>We’ll message you on Viber${viber ? ` from <b>${esc(viber)}</b>` : ''} to confirm your order and delivery.</p>
-          ${customer.payment_method === 'bank' ? qrBox(+d.subtotal) : ''}
+          ${receipt_path ? '<p class="done-rc">🧾 We got your payment receipt. We’ll check it and confirm your order.</p>' : ''}
+          <p>We’ll message you on Viber at <b>${esc(x.ph)}</b>${viber ? ` from <b>${esc(viber)}</b>` : ''} to confirm your order and delivery.</p>
         </div>
         <footer class="cd-foot"><button class="btn btn-gold cd-go" data-close>Continue Shopping</button></footer>`;
       $('#cdCheckout').scrollTop = 0;
     } catch (err) {
-      btn.disabled = false; btn.textContent = 'Place Order · ' + money(cartTotal());
+      btn.disabled = false; btn.textContent = 'Confirm & Place Order';
       showToast(esc(err.message));
     }
   };

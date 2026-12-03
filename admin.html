@@ -251,6 +251,23 @@ a.stat:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(0,0,0,.3
 .ann .ann-a button:disabled{opacity:.35;cursor:default}
 .ann .ann-a svg{width:15px;height:15px}
 
+.le{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;background:#FDFBF7;display:grid;grid-template-columns:120px 1fr;gap:16px}
+.le.noimg{grid-template-columns:1fr}
+.le-img{display:flex;flex-direction:column;gap:6px}
+.le-img .ph2{width:120px;height:120px;border-radius:10px;background:#F1ECE1 center/cover no-repeat;border:1px solid var(--line);display:grid;place-items:center;color:var(--mut);font-size:11px;text-align:center}
+.le-img.round .ph2{border-radius:50%}
+.le-img label,.le-img button{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-d);cursor:pointer;text-align:center}
+.le-img button{color:var(--red)}
+.le-f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.le-f .full{grid-column:1/-1}
+.le-f label.l{margin-bottom:4px}
+.le-a{grid-column:1/-1;display:flex;justify-content:flex-end;gap:6px}
+.le-a button{width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:#fff;display:grid;place-items:center;color:var(--mut)}
+.le-a button:hover:not(:disabled){border-color:var(--gd);color:var(--gd)}
+.le-a button:disabled{opacity:.35}
+.le-a svg{width:15px;height:15px}
+@media (max-width:700px){.le{grid-template-columns:1fr}.le-f{grid-template-columns:1fr}}
+.rcpt-box img{max-width:100%;max-height:420px;border-radius:10px;border:1px solid var(--line);display:block}
 /* ---------- Reviews / inquiries ---------- */
 .rvc{padding:20px 24px;border-bottom:1px solid #F0EBE0;display:grid;grid-template-columns:1fr auto;gap:14px}
 .rvc:last-child{border-bottom:none}
@@ -508,8 +525,8 @@ a.stat:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(0,0,0,.3
 
       <!-- Content -->
       <section data-view="content" class="hide">
-        <div class="tabs" id="wTabs"><button data-w="ann" class="on">Announcements</button><button data-w="hero">Homepage hero</button><button data-w="feat">Featured product</button><button data-w="cats">Category photos</button></div>
-        <div class="card" data-wp="ann"><div class="card-h"><div><h3>Announcement bar</h3><p>Rotating messages at the very top of every page.</p></div></div><div class="card-b"><div id="annList"></div><button class="btn btn-o" id="annAdd" type="button">+ Add announcement</button></div></div>
+        <div class="tabs" id="wTabs"><button data-w="ann" class="on">Announcements</button><button data-w="hero">Homepage hero</button><button data-w="slides">Banner slides</button><button data-w="reviews">Reviews</button><button data-w="videos">Videos</button><button data-w="feat">Featured product</button><button data-w="cats">Category photos</button></div>
+        <div class="card" data-wp="ann"><div class="card-h"><div><h3>Announcement bar</h3><p>Scrolling messages at the very top of every page.</p></div></div><div class="card-b"><div id="annList"></div><button class="btn btn-o" id="annAdd" type="button">+ Add announcement</button></div></div>
         <div class="card hide" data-wp="hero"><div class="card-h"><div><h3>Homepage hero</h3><p>The big banner people see first.</p></div></div><div class="card-b">
           <div class="single"><div id="w_hero_image"></div><div>
             <div class="fld"><label class="l">Small label above the headline</label><input id="w_hero_eyebrow" placeholder="Nature’s Goodness in Every Cup" /></div>
@@ -522,6 +539,9 @@ a.stat:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(0,0,0,.3
             <div class="g2"><div class="fld"><label class="l">Product</label><select id="w_feature_product"></select></div><div class="fld"><label class="l">Small label</label><input id="w_feature_eyebrow" placeholder="New Blend" /></div></div>
             <div class="fld"><label class="l">Text</label><textarea id="w_feature_text" rows="3" placeholder="Leave empty to use the product description"></textarea></div>
           </div></div></div></div>
+        <div class="card hide" data-wp="slides"><div class="card-h"><div><h3>Banner slides</h3><p>Extra slides that rotate after the main homepage banner. Wide photos work best (about 1920 × 1000).</p></div></div><div class="card-b"><p class="hint" id="slidesNote" style="margin:0 0 14px"></p><div id="slidesList"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-o" id="slidesAdd" type="button">+ Add slide</button><button class="btn btn-o" id="slidesDefaults" type="button">Load the 3 built-in slides to edit</button></div></div></div>
+        <div class="card hide" data-wp="reviews"><div class="card-h"><div><h3>Customer reviews</h3><p>Shown on the homepage and on each product’s page. Use real reviews from real customers, with their permission.</p></div></div><div class="card-b"><p class="hint" style="margin:0 0 14px">Tip: keep it to what the customer actually experienced (e.g. “I sleep better since I switched to tea at night”). Avoid cure or treatment claims such as “cured my diabetes”.</p><div id="reviewsList"></div><button class="btn btn-o" id="reviewsAdd" type="button">+ Add review</button></div></div>
+        <div class="card hide" data-wp="videos"><div class="card-h"><div><h3>Educational videos</h3><p>Paste YouTube or Facebook video links. Videos only load when a visitor taps play, so they don’t slow the site.</p></div></div><div class="card-b"><p class="hint" id="videosNote" style="margin:0 0 14px"></p><div id="videosList"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-o" id="videosAdd" type="button">+ Add video</button><button class="btn btn-o" id="videosDefaults" type="button">Load the 4 built-in videos to edit</button></div></div></div>
         <div class="card hide" data-wp="cats"><div class="card-h"><div><h3>Category photos</h3><p>The Herbal Teas and Rice Coffee banners.</p></div></div><div class="card-b">
           <div class="g2"><div><label class="l">Herbal Teas</label><div id="w_cat_tea_image"></div></div><div><label class="l">Rice Coffee</label><div id="w_cat_coffee_image"></div></div></div>
           <p class="hint">Use a wide photo (about 1600 × 700) with the products on the right side. The left side is darkened for the text.</p></div></div>
@@ -715,7 +735,7 @@ a.stat:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(0,0,0,.3
   /* ================= Data ================= */
   let ORDERS = [], PRODUCTS = [], SET = {}, VIEWS = [], REVIEWS = [], INQ = [];
   const loadOrders = async () => { try { ORDERS = await fetchAll(() => sb.from('orders').select('*').order('created_at', { ascending: false })); } catch (e) { toast(e.message, true); } badges(); };
-  const loadProducts = async () => { const { data, error } = await sb.from('products').select('*').order('sort'); if (error) return toast(error.message, true); PRODUCTS = data; fillFeatureSelect(); };
+  const loadProducts = async () => { const { data, error } = await sb.from('products').select('*').order('sort'); if (error) return toast(error.message, true); PRODUCTS = data; fillFeatureSelect(); try { paintLE('reviews'); } catch (e) {} };
   const loadViews = async () => { try { VIEWS = await fetchAll(() => sb.from('page_views').select('created_at,visitor,path,title,product_id,referrer,device').gte('created_at', startOf(-62).toISOString()).order('created_at', { ascending: false })); } catch (e) { VIEWS = []; } };
   const loadAll = async () => { await Promise.all([loadOrders(), loadProducts(), loadSettings(), loadViews()]); paint(view); };
   const badges = () => {
@@ -839,7 +859,7 @@ a.stat:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(0,0,0,.3
   $('#oSearch').addEventListener('input', () => paintOrders());
   $('#oSrc').addEventListener('change', () => paintOrders());
   $('#oTabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { oFilter = b.dataset.f; paintOrders(); } });
-  const payTags = (o) => `<span class="tag">${o.source === 'pos' ? 'POS' : 'Online'}</span><span class="tag ${['bank', 'qr'].includes(o.payment_method) ? 'gold' : ''}">${PAY[o.payment_method] || o.payment_method}</span>`;
+  const payTags = (o) => `<span class="tag">${o.source === 'pos' ? 'POS' : 'Online'}</span>${o.receipt_path ? '<span class="tag ok">Receipt ✓</span>' : ''}<span class="tag ${['bank', 'qr'].includes(o.payment_method) ? 'gold' : ''}">${PAY[o.payment_method] || o.payment_method}</span>`;
   const paintOrders = () => {
     const src = $('#oSrc').value, base = ORDERS.filter((o) => src === 'all' || (src === 'pos' ? o.source === 'pos' : o.source !== 'pos'));
     $('#oTabs').innerHTML = ['all', ...STAT].map((s) => `<button data-f="${s}" class="${s === oFilter ? 'on' : ''}">${s === 'all' ? 'All' : s[0].toUpperCase() + s.slice(1)} <span class="c">${s === 'all' ? base.length : base.filter((o) => o.status === s).length}</span></button>`).join('');
@@ -865,9 +885,21 @@ a.stat:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(0,0,0,.3
         <span>Channel</span><div>${o.source === 'pos' ? 'POS (in person)' : 'Website'}</div><span>Payment</span><div>${PAY[o.payment_method] || o.payment_method}</div>
         ${o.notes ? `<span>Notes</span><div>${esc(o.notes)}</div>` : ''}<span>Placed</span><div>${fmtDate(o.created_at)}</div></div>
         ${hasPhone || o.email ? `<div class="quick">${hasPhone ? `<a href="${viberLink(o.phone)}">Message on Viber</a><a href="tel:${esc(o.phone)}">Call</a>` : ''}${o.email ? `<a href="mailto:${esc(o.email)}">Email</a>` : ''}</div>` : ''}</div>
+      ${o.receipt_path ? `<div class="box rcpt-box"><h4>Payment receipt</h4><div id="rcptView"><p class="hint" style="margin:0">Loading receipt…</p></div><p class="hint">Check that the amount (${money(o.subtotal)}) and the date match your bank or e-wallet app before shipping.</p></div>` : (o.payment_method === 'bank' && o.source !== 'pos' ? `<div class="box"><h4>Payment receipt</h4><p class="hint" style="margin:0">No receipt was uploaded with this order. Ask the customer on Viber.</p></div>` : '')}
+      ${o.delivery && o.delivery.first_name ? `<div class="box"><h4>Delivery details</h4><div class="kv">
+        <span>First name</span><div>${esc(o.delivery.first_name)}</div><span>Last name</span><div>${esc(o.delivery.last_name)}</div>
+        <span>Address</span><div>${esc(o.delivery.address)}</div>${o.delivery.apartment ? `<span>Apartment</span><div>${esc(o.delivery.apartment)}</div>` : ''}
+        <span>Barangay</span><div>${esc(o.delivery.barangay)}</div><span>City</span><div>${esc(o.delivery.city)}</div>
+        <span>Province</span><div>${esc(o.delivery.region)}</div>${o.delivery.postal ? `<span>Postal code</span><div>${esc(o.delivery.postal)}</div>` : ''}
+        <span>Promos by email</span><div>${o.delivery.marketing === 'yes' ? 'Yes' : 'No'}</div></div></div>` : ''}
       <div class="box"><h4>Items</h4>${o.items.map((i) => `<div class="it"><span>${i.qty}× ${esc(i.name)} · ${i.bags} bags</span><b>${money(i.line_total)}</b></div>`).join('')}<div class="tot"><span>Total</span><span>${money(o.subtotal)}</span></div></div>
       <div class="box"><h4>Private notes</h4><textarea id="oNotes" placeholder="e.g. Paid via QR ref 1234 · shipped via J&T">${esc(o.admin_notes)}</textarea></div>`,
       `<div class="sp"></div><button class="btn btn-o" id="oCancel">Close</button><button class="btn btn-p" id="oSave">Save changes</button>`);
+    if (o.receipt_path) sb.storage.from('receipts').createSignedUrl(o.receipt_path, 3600).then(({ data, error }) => {
+      const el = $('#rcptView'); if (!el) return;
+      if (error || !data) { el.innerHTML = '<p class="hint" style="margin:0">Could not load the receipt.</p>'; return; }
+      el.innerHTML = /\.pdf$/i.test(o.receipt_path) ? `<a class="btn btn-o" href="${data.signedUrl}" target="_blank" rel="noopener">Open receipt (PDF)</a>` : `<a href="${data.signedUrl}" target="_blank" rel="noopener"><img src="${data.signedUrl}" alt="Payment receipt" /></a><p class="hint">Tap the image to open it full size.</p>`;
+    });
     let st = o.status;
     $('#oSt').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; st = b.dataset.s; $$('#oSt button').forEach((x) => x.classList.toggle('on', x === b)); };
     $('#oCancel').onclick = closeD;
@@ -1223,6 +1255,75 @@ a.stat:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(0,0,0,.3
     if (b.dataset.am === 'up') [ANN[i - 1], ANN[i]] = [ANN[i], ANN[i - 1]]; if (b.dataset.am === 'dn') [ANN[i + 1], ANN[i]] = [ANN[i], ANN[i + 1]]; if (b.dataset.am === 'del') ANN.splice(i, 1); paintAnn(); });
   $('#annAdd').onclick = () => { ANN.push(''); paintAnn(); const ins = $$('[data-ann]'); ins[ins.length - 1].focus(); };
 
+  /* ================= Content: slides, reviews, videos (list editors) ================= */
+  const UNS = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
+  const DEF_SLIDES = [
+    { image: UNS('1790053101987-edded0e97537', 1920), eyebrow: 'From the miracle tree', title: 'Pure malunggay,', title_em: 'brewed with care.', text: 'Every IMA blend starts with real malunggay leaves. No added sugar, just a comforting cup you can enjoy hot or iced.', cta: 'Shop Herbal Teas', href: 'herbal-teas.html' },
+    { image: UNS('1571934811356-5cc061b6821f', 1920), eyebrow: 'New · Caffeine-free', title: 'Rice Coffee,', title_em: 'all comfort, no caffeine.', text: 'Roasted rice for a smooth, coffee-like cup any time of day. Choose Pure Rice or Rice Coffee with Malunggay.', cta: 'Shop Rice Coffee', href: 'rice-coffee.html' },
+    { image: UNS('1627435601361-ec25f5b1d0e5', 1920), eyebrow: 'Free shipping', title: 'Free delivery', title_em: 'on orders ₱1,000+', text: 'Within Metro Manila. Pay by Cash on Delivery or InstaPay QR, and we confirm every order personally on Viber.', cta: 'Shop All Products', href: 'shop.html' },
+  ];
+  const DEF_VIDEOS = [
+    { url: 'https://www.youtube.com/watch?v=3Wpm2udd5aQ', title: 'Malunggay: health benefits explained', by: 'MedikoPh' },
+    { url: 'https://www.youtube.com/watch?v=n0SLWX31U7k', title: 'What moringa does for the body, from a doctor', by: 'Leonid Kim MD' },
+    { url: 'https://www.youtube.com/watch?v=4WSJDhjgA4o', title: 'Health benefits of moringa (malunggay)', by: 'Dr Mike Manio' },
+    { url: 'https://www.youtube.com/watch?v=9jHgSNBYaaU', title: 'Kapeng bigas: the rice coffee alternative', by: 'UNTV News' },
+  ];
+  let SLIDES = [], TESTI = [], VIDS = [];
+  const LE = {
+    slides: { host: '#slidesList', get: () => SLIDES, img: 'image', blank: () => ({ image: '', eyebrow: '', title: '', title_em: '', text: '', cta: 'Shop Now', href: 'shop.html' }),
+      fields: [['eyebrow', 'Small label'], ['cta', 'Button text'], ['title', 'Headline'], ['title_em', 'Headline (highlighted)'], ['text', 'Short text', 'full', 'textarea'], ['href', 'Button link', 'full', 'link']] },
+    reviews: { host: '#reviewsList', get: () => TESTI, img: 'photo', round: true, blank: () => ({ photo: '', name: '', product: (PRODUCTS[0] || {}).id || '', rating: 5, benefit: '', quote: '' }),
+      fields: [['name', 'Customer name (e.g. Grace R.)'], ['product', 'Product', '', 'product'], ['rating', 'Stars', '', 'rating'], ['benefit', 'Short tag (optional, e.g. Better sleep)'], ['quote', 'What they said', 'full', 'textarea']] },
+    videos: { host: '#videosList', get: () => VIDS, blank: () => ({ url: '', title: '', by: '' }),
+      fields: [['url', 'YouTube or Facebook video link', 'full'], ['title', 'Title'], ['by', 'Source / channel (optional)']] },
+  };
+  const LINKS = [['shop.html', 'All products'], ['herbal-teas.html', 'Herbal Teas page'], ['rice-coffee.html', 'Rice Coffee page'], ['story.html', 'Our Story'], ['how-to-order.html', 'How to Order'], ['contact.html', 'Contact']];
+  const leField = (k, i, it, [key, label, cls, type]) => {
+    const v = it[key] ?? '';
+    let input;
+    if (type === 'textarea') input = `<textarea data-le="${k}" data-i="${i}" data-k="${key}" rows="2">${esc(v)}</textarea>`;
+    else if (type === 'product') input = `<select data-le="${k}" data-i="${i}" data-k="${key}">${PRODUCTS.map((p) => `<option value="${p.id}" ${p.id === v ? 'selected' : ''}>${esc(p.name)}${p.sub ? ' · ' + esc(p.sub) : ''}</option>`).join('')}</select>`;
+    else if (type === 'rating') input = `<select data-le="${k}" data-i="${i}" data-k="${key}">${[5, 4, 3].map((n) => `<option value="${n}" ${+v === n ? 'selected' : ''}>${'★'.repeat(n)}${'☆'.repeat(5 - n)}</option>`).join('')}</select>`;
+    else if (type === 'link') input = `<select data-le="${k}" data-i="${i}" data-k="${key}">${LINKS.map(([u, l]) => `<option value="${u}" ${u === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+    else input = `<input data-le="${k}" data-i="${i}" data-k="${key}" value="${esc(v)}" />`;
+    return `<div class="${cls || ''}"><label class="l">${label}</label>${input}</div>`;
+  };
+  const paintLE = (k) => {
+    const c = LE[k], arr = c.get(), host = $(c.host);
+    host.innerHTML = arr.map((it, i) => `<div class="le ${c.img ? '' : 'noimg'}">
+        ${c.img ? `<div class="le-img ${c.round ? 'round' : ''}"><div class="ph2" style="${it[c.img] ? `background-image:url('${esc(it[c.img])}')` : ''}">${it[c.img] ? '' : (c.round ? 'No photo<br>(initials shown)' : 'No image')}</div>
+          <label>${it[c.img] ? 'Change' : 'Upload'}<input type="file" accept="image/*" hidden data-leimg="${k}" data-i="${i}" /></label>${it[c.img] ? `<button type="button" data-lerm="${k}" data-i="${i}">Remove</button>` : ''}</div>` : ''}
+        <div class="le-f">${c.fields.map((f) => leField(k, i, it, f)).join('')}</div>
+        <div class="le-a"><button type="button" data-lemv="${k}" data-i="${i}" data-d="-1" ${i ? '' : 'disabled'} aria-label="Move up">${I.upA}</button><button type="button" data-lemv="${k}" data-i="${i}" data-d="1" ${i < arr.length - 1 ? '' : 'disabled'} aria-label="Move down">${I.dnA}</button><button type="button" data-ledel="${k}" data-i="${i}" aria-label="Delete">${I.del}</button></div>
+      </div>`).join('') || `<p class="hint" style="margin:0 0 14px">${k === 'reviews' ? 'No reviews yet. The reviews section stays hidden until you add one.' : 'None added yet.'}</p>`;
+    if (k === 'slides') $('#slidesNote').textContent = SLIDES.length ? '' : 'Right now the website shows 3 built-in slides (malunggay leaves, rice coffee, free shipping). Add your own slides to replace them, or load the built-in ones to edit.';
+    if (k === 'videos') $('#videosNote').textContent = VIDS.length ? '' : 'Right now the website shows 4 built-in educational videos. Add your own to replace them, or load the built-in ones to edit.';
+  };
+  const leRoot = $('[data-view="content"]');
+  leRoot.addEventListener('input', (e) => { const t = e.target.closest('[data-le]'); if (t) LE[t.dataset.le].get()[+t.dataset.i][t.dataset.k] = t.dataset.k === 'rating' ? +t.value : t.value; });
+  leRoot.addEventListener('change', async (e) => {
+    const t = e.target.closest('[data-le]'); if (t) { LE[t.dataset.le].get()[+t.dataset.i][t.dataset.k] = t.dataset.k === 'rating' ? +t.value : t.value; return; }
+    const f = e.target.closest('[data-leimg]'); if (!f || !f.files[0]) return;
+    const k = f.dataset.leimg, c = LE[k];
+    try { busy(true, 'Uploading ' + f.files[0].name + '…'); c.get()[+f.dataset.i][c.img] = await uploadFile(f.files[0], 'site'); } catch (err) { toast(err.message, true); }
+    busy(false); paintLE(k);
+  });
+  leRoot.addEventListener('click', (e) => {
+    const mv = e.target.closest('[data-lemv]'), del = e.target.closest('[data-ledel]'), rm = e.target.closest('[data-lerm]');
+    if (mv) { const a = LE[mv.dataset.lemv].get(), i = +mv.dataset.i, j = i + +mv.dataset.d; [a[i], a[j]] = [a[j], a[i]]; paintLE(mv.dataset.lemv); }
+    else if (del) { if (!confirm('Remove this item?')) return; LE[del.dataset.ledel].get().splice(+del.dataset.i, 1); paintLE(del.dataset.ledel); }
+    else if (rm) { const c = LE[rm.dataset.lerm]; c.get()[+rm.dataset.i][c.img] = ''; paintLE(rm.dataset.lerm); }
+  });
+  $('#slidesAdd').onclick = () => { SLIDES.push(LE.slides.blank()); paintLE('slides'); };
+  $('#reviewsAdd').onclick = () => { TESTI.push(LE.reviews.blank()); paintLE('reviews'); };
+  $('#videosAdd').onclick = () => { VIDS.push(LE.videos.blank()); paintLE('videos'); };
+  $('#slidesDefaults').onclick = () => { SLIDES = DEF_SLIDES.map((x) => ({ ...x })).concat(SLIDES); paintLE('slides'); toast('Built-in slides loaded. Edit them, then Save changes.'); };
+  $('#videosDefaults').onclick = () => { VIDS = DEF_VIDEOS.map((x) => ({ ...x })).concat(VIDS); paintLE('videos'); toast('Built-in videos loaded. Edit them, then Save changes.'); };
+  const loadLE = (c) => {
+    SLIDES = (c.slides || []).map((x) => ({ ...x })); TESTI = (c.testimonials || []).map((x) => ({ ...x })); VIDS = (c.videos || []).map((x) => ({ ...x }));
+    ['slides', 'reviews', 'videos'].forEach(paintLE);
+  };
+
   /* ================= Settings ================= */
   const F = { contact: ['phone', 'viber', 'email', 'address', 'hours', 'facebook', 'instagram', 'tiktok', 'owner_name'], delivery: ['free_minimum'], payments: ['cod', 'gcash', 'maya', 'bank', 'gcash_number', 'gcash_name', 'qr_label', 'qr2_label'] };
   let qrState = {}, qr2State = {};
@@ -1238,7 +1339,7 @@ a.stat:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(0,0,0,.3
       if (k === 'feature_image') def = (PRODUCTS.find((p) => p.id === (c.feature_product || 'malunggay-guyabano')) || {}).images?.[0] || 'assets/p-guyabano.webp';
       wImg[k] = { url: c[k] || '', def, removed: [] }; single($('#w_' + k), wImg[k], 'site', !!cover);
     });
-    ANN = Array.isArray(c.announcements) && c.announcements.length ? [...c.announcements] : [(SET.delivery || {}).announcement].filter(Boolean); paintAnn();
+    ANN = Array.isArray(c.announcements) && c.announcements.length ? [...c.announcements] : [(SET.delivery || {}).announcement].filter(Boolean); paintAnn(); loadLE(c);
     const p = SET.payments || {};
     qrState = { url: p.qr_image || '', def: 'assets/qr-instapay.png', removed: [] }; single($('#s_qr_image'), qrState, 'site', false);
     qr2State = { url: p.qr2_image || '', def: '', removed: [] }; single($('#s_qr2_image'), qr2State, 'site', false);
@@ -1259,6 +1360,10 @@ a.stat:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(0,0,0,.3
     W.forEach((k) => (value[k] = $('#w_' + k).value.trim()));
     Object.keys(WIMG).forEach((k) => (value[k] = wImg[k].url || ''));
     value.announcements = ANN.map((a) => a.trim()).filter(Boolean);
+    value.slides = SLIDES.filter((x) => x.image && (x.title || x.title_em));
+    if (SLIDES.length && !value.slides.length) return toast('Each banner slide needs an image and a headline.', true);
+    value.testimonials = TESTI.map((r) => ({ ...r, name: (r.name || '').trim(), quote: (r.quote || '').trim() })).filter((r) => r.name && r.quote);
+    value.videos = VIDS.map((v) => ({ ...v, url: (v.url || '').trim() })).filter((v) => /^https?:\/\//.test(v.url));
     const rows = [{ key: 'content', value }, { key: 'delivery', value: { ...(SET.delivery || {}), announcement: value.announcements[0] || '' } }];
     const { error } = await sb.from('settings').upsert(rows);
     if (error) return toast(error.message, true);
