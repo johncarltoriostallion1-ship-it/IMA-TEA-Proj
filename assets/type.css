@@ -533,3 +533,14 @@ header.site .mnav-link::after{height:2px!important}
 @media (max-width:860px){.tm-rate{justify-content:center}}
 .rv-stars i .hf{position:absolute;inset:0;clip-path:inset(0 50% 0 0);fill:#B8862E}
 .tm .rv-stars i .hf{fill:#9F1D1D}
+
+/* Benefit + invite cards (shown until real reviews are added) */
+.tm-ico svg{width:58px;height:58px;fill:none;stroke:var(--gold-light,#E7C98E);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tm-ico .rv-stars{display:none}
+.tm-invite .tm-ph{background:linear-gradient(140deg,#C9A15A,#9C7633)}
+.tm-invite .tm-ph::after{content:"★";font-size:64px;color:#fff;line-height:1}
+.tm-invite{border-style:dashed;background:#FFFDF7}
+.tm-link{color:#14482B;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(20,72,43,.3)}
+.tm-link:hover{border-color:#14482B}
+@media (max-width:860px){.tm-ico svg{width:42px;height:42px}.tm-invite .tm-ph::after{font-size:46px}}
+.tm-invite .tm-rate{margin-top:14px}

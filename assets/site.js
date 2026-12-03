@@ -346,7 +346,31 @@
   {
     const pid = $('#productDetail') ? new URLSearchParams(location.search).get('id') : null;
     const mine = pid ? allReviews.filter((r) => r.product === pid) : [];
-    paintReviews(reviewsEl, mine.length ? mine : allReviews, mine.length ? 'What customers <em>say</em>' : 'Loved by our <em>customers</em>');
+    if (allReviews.length) paintReviews(reviewsEl, mine.length ? mine : allReviews, mine.length ? 'What customers <em>say</em>' : 'Loved by our <em>customers</em>');
+    else if (reviewsEl) {
+      /* No real reviews yet: same layout, filled with the benefits of each blend + an invite to review (never invented customer quotes). */
+      const LEAF = '<svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15Zm0 0 7-7"/></svg>';
+      const B = [
+        { tag: 'Rich in nutrients', icon: LEAF, quote: 'Malunggay leaves are naturally packed with vitamins, minerals and antioxidants, all in one warm, comforting cup.', by: 'Why malunggay', on: 'IMA Malunggay Herbal Teas' },
+        { tag: 'Calm daily ritual', icon: '<svg viewBox="0 0 24 24"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V9Zm13 1h1.5a2.5 2.5 0 0 1 0 5H17M8 2c-.8 1.2.8 2 0 3.5M12 2c-.8 1.2.8 2 0 3.5"/></svg>', quote: 'Light, earthy and naturally herbal, with no added sugar. Enjoy it warm in the morning or iced in the afternoon.', by: 'How to enjoy it', on: 'Vanilla and Guyabano blends' },
+        { tag: 'Zero caffeine', icon: '<svg viewBox="0 0 24 24"><path d="M12 3c3 3 5 6 5 10a5 5 0 0 1-10 0c0-4 2-7 5-10Zm0 6v11"/></svg>', quote: 'Roasted rice gives a smooth, coffee-like cup without the jitters, so you can enjoy it any time, even at night.', by: 'Why rice coffee', on: 'IMA Rice Coffee' },
+      ];
+      reviewsEl.innerHTML = `<div class="container">
+        <div class="section-head reveal"><div class="eyebrow">Health in every cup</div><h2 class="h-serif">Goodness you can <em>feel</em></h2>
+          <p class="rv-avg">Real customer reviews are coming soon. Here is what makes every IMA cup special.</p></div>
+        <div class="tm-list">${B.map((r, i) => `<article class="tm tm-benefit" style="--i:${i}">
+            <div class="tm-ph tm-ico">${r.icon}</div>
+            <div class="tm-body"><small class="tm-tag">${r.tag}</small><blockquote>${r.quote}</blockquote>
+              <cite>— ${r.by} <span>| ${r.on}</span></cite></div></article>`).join('')}
+          <article class="tm tm-invite" style="--i:${B.length}">
+            <div class="tm-ph tm-ico">${starRow(5)}</div>
+            <div class="tm-body"><small class="tm-tag">Your review</small><blockquote>Tried IMA Tea or Rice Coffee? We would love to hear how it fits your day.</blockquote>
+              <div class="tm-rate">${starRow(5)}<a class="tm-count tm-link" href="contact.html">Share your review →</a></div></div></article>
+        </div></div>`;
+      reviewsEl.hidden = false;
+      const tio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); tio.unobserve(e.target); } }), { threshold: 0.25 });
+      $$('.tm, .section-head', reviewsEl).forEach((t) => tio.observe(t));
+    }
   }
 
   /* ---------- Educational videos (load only when tapped) ---------- */
