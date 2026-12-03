@@ -1322,8 +1322,8 @@ a.stat:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(0,0,0,.3
   const LE = {
     slides: { host: '#slidesList', get: () => SLIDES, img: 'image', blank: () => ({ image: '', eyebrow: '', title: '', title_em: '', text: '', cta: 'Shop Now', href: 'shop.html' }),
       fields: [['eyebrow', 'Small label'], ['cta', 'Button text'], ['title', 'Headline'], ['title_em', 'Headline (highlighted)'], ['text', 'Short text', 'full', 'textarea'], ['href', 'Button link', 'full', 'link']] },
-    reviews: { host: '#reviewsList', get: () => TESTI, img: 'photo', round: true, blank: () => ({ photo: '', name: '', product: (PRODUCTS[0] || {}).id || '', rating: 5, benefit: '', quote: '' }),
-      fields: [['name', 'Customer name (e.g. Grace R.)'], ['product', 'Product', '', 'product'], ['rating', 'Stars', '', 'rating'], ['count', 'No. of 5-star reviews (optional, e.g. 120)'], ['benefit', 'Short tag (optional, e.g. Better sleep)'], ['quote', 'What they said', 'full', 'textarea']] },
+    reviews: { host: '#reviewsList', get: () => TESTI, img: 'photo', round: true, blank: () => ({ photo: '', name: '', product: (PRODUCTS[0] || {}).id || '', rating: 5, location: '', benefit: '', quote: '' }),
+      fields: [['name', 'Customer name (e.g. Grace R.)'], ['location', 'City (optional, e.g. Quezon City)'], ['product', 'Product', '', 'product'], ['rating', 'Stars', '', 'rating'], ['count', 'No. of 5-star reviews (optional, e.g. 120)'], ['benefit', 'Short tag (optional, e.g. Better sleep)'], ['quote', 'What they said', 'full', 'textarea']] },
     videos: { host: '#videosList', get: () => VIDS, blank: () => ({ url: '', title: '', by: '' }),
       fields: [['url', 'YouTube or Facebook video link', 'full'], ['title', 'Title'], ['by', 'Source / channel (optional)']] },
   };

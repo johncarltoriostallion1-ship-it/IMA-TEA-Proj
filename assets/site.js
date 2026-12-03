@@ -321,55 +321,73 @@
   const starRow = (n) => `<span class="rv-stars" aria-label="${n} out of 5 stars">${[1, 2, 3, 4, 5].map((k) => `<i class="${n >= k ? 'f' : n >= k - 0.5 ? 'h' : ''}" style="--d:${k * 0.16}s"><svg viewBox="0 0 24 24"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>${n >= k ? '' : n >= k - 0.5 ? '<svg class="hf" viewBox="0 0 24 24"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>' : ''}</i>`).join('')}</span>`;
   const reviewsEl = $('#reviewsBand');
   const allReviews = (C.testimonials || []).filter((r) => r && r.quote && r.name);
-  const paintReviews = (el, list, title) => {
-    if (!el || !list.length) return;
-    const avg = list.reduce((n, r) => n + (+r.rating || 5), 0) / list.length;
+  /* One compact carousel: focused card in the middle, neighbours faded at the sides. */
+  const paintCarousel = (el, items, head) => {
+    if (!el || !items.length) return;
     el.innerHTML = `<div class="container">
-      <div class="section-head reveal"><div class="eyebrow">Customer stories</div><h2 class="h-serif">${title}</h2>
-        <p class="rv-avg">${starRow(Math.round(avg * 2) / 2)}<b>${avg.toFixed(1)}</b> from ${list.length} customer review${list.length === 1 ? '' : 's'}</p></div>
-      <div class="tm-list">${list.map((r, i) => {
-        const prod = PRODUCTS.find((p) => p.id === r.product);
-        const ini = String(r.name).trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
-        return `<article class="tm" style="--i:${i}">
-          <div class="tm-ph">${r.photo ? `<img src="${esc(r.photo)}" alt="${esc(r.name)}" loading="lazy" />` : `<span>${esc(ini)}</span>`}</div>
-          <div class="tm-body">
-            ${r.benefit ? `<small class="tm-tag">${esc(r.benefit)}</small>` : ''}
-            <blockquote>“${esc(r.quote)}”</blockquote>
-            <cite>— ${esc(r.name)}${prod ? ` <span>| Review on ${esc(prod.name)}${prod.sub && prod.cat === 'tea' ? ' ' + esc(prod.sub.replace(/^with a hint of /i, '(') + (/^with a hint of /i.test(prod.sub) ? ')' : '')) : ''}</span>` : ''}</cite>
-            <div class="tm-rate">${starRow(+r.rating || 5)}${+r.count ? `<span class="tm-count">${(+r.count).toLocaleString('en-PH')} 5-star reviews</span>` : ''}</div>
-          </div></article>`;
-      }).join('')}</div></div>`;
+      <div class="section-head reveal"><div class="eyebrow">${head.eyebrow}</div><h2 class="h-serif">${head.title}</h2>${head.sub ? `<p class="rv-avg">${head.sub}</p>` : ''}</div>
+      <div class="rvc" tabindex="0" aria-roledescription="carousel">
+        <div class="rvc-track">${items.map((r, i) => `<article class="rvc-card${r.invite ? ' invite' : ''}" data-i="${i}" aria-hidden="true">
+          <div class="rvc-head"><div class="rvc-ph">${r.ph}</div><div><b>${r.name}</b>${r.sub ? `<small>${r.sub}</small>` : ''}</div></div>
+          <span class="rvc-q" aria-hidden="true">“</span>
+          <blockquote>${r.quote}</blockquote>
+          ${r.foot ? `<div class="rvc-foot">${r.foot}</div>` : ''}
+        </article>`).join('')}</div>
+        ${items.length > 1 ? `<button class="rvc-nav prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="rvc-nav next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div class="rvc-dots">${items.map((_, i) => `<button aria-label="Review ${i + 1}"></button>`).join('')}</div>` : ''}
+      </div></div>`;
     el.hidden = false;
-    const tio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); tio.unobserve(e.target); } }), { threshold: 0.25 });
-    $$('.tm, .section-head', el).forEach((t) => tio.observe(t));
+    const cards = $$('.rvc-card', el), dots = $$('.rvc-dots button', el), n = cards.length, box = $('.rvc', el);
+    let cur = 0, t;
+    const go = (k) => {
+      cur = (k + n) % n;
+      cards.forEach((c, i) => {
+        let d = i - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
+        c.dataset.pos = Math.abs(d) > 1 ? (d < 0 ? 'far-l' : 'far-r') : d === 0 ? 'c' : d < 0 ? 'l' : 'r';
+        c.setAttribute('aria-hidden', d ? 'true' : 'false');
+        c.classList.remove('lit'); if (!d) { void c.offsetWidth; c.classList.add('lit'); }
+      });
+      dots.forEach((b, i) => b.classList.toggle('on', i === cur));
+    };
+    const play = () => { clearInterval(t); if (n > 1) t = setInterval(() => go(cur + 1), 6500); };
+    $('.rvc-nav.prev', el)?.addEventListener('click', () => { go(cur - 1); play(); });
+    $('.rvc-nav.next', el)?.addEventListener('click', () => { go(cur + 1); play(); });
+    dots.forEach((b, i) => b.addEventListener('click', () => { go(i); play(); }));
+    cards.forEach((c, i) => c.addEventListener('click', () => { if (i !== cur) { go(i); play(); } }));
+    box.addEventListener('mouseenter', () => clearInterval(t)); box.addEventListener('mouseleave', play);
+    box.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { go(cur - 1); play(); } if (e.key === 'ArrowRight') { go(cur + 1); play(); } });
+    let sx = null;
+    box.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); play(); } sx = null; });
+    go(0);
+    const tio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); if (e.target === box) play(); tio.unobserve(e.target); } }), { threshold: 0.25 });
+    [box, ...$$('.section-head', el)].forEach((x) => tio.observe(x));
   };
   {
     const pid = $('#productDetail') ? new URLSearchParams(location.search).get('id') : null;
     const mine = pid ? allReviews.filter((r) => r.product === pid) : [];
-    if (allReviews.length) paintReviews(reviewsEl, mine.length ? mine : allReviews, mine.length ? 'What customers <em>say</em>' : 'Loved by our <em>customers</em>');
-    else if (reviewsEl) {
-      /* No real reviews yet: same layout, filled with the benefits of each blend + an invite to review (never invented customer quotes). */
-      const LEAF = '<svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15Zm0 0 7-7"/></svg>';
-      const B = [
-        { tag: 'Rich in nutrients', icon: LEAF, quote: 'Malunggay leaves are naturally packed with vitamins, minerals and antioxidants, all in one warm, comforting cup.', by: 'Why malunggay', on: 'IMA Malunggay Herbal Teas' },
-        { tag: 'Calm daily ritual', icon: '<svg viewBox="0 0 24 24"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V9Zm13 1h1.5a2.5 2.5 0 0 1 0 5H17M8 2c-.8 1.2.8 2 0 3.5M12 2c-.8 1.2.8 2 0 3.5"/></svg>', quote: 'Light, earthy and naturally herbal, with no added sugar. Enjoy it warm in the morning or iced in the afternoon.', by: 'How to enjoy it', on: 'Vanilla and Guyabano blends' },
-        { tag: 'Zero caffeine', icon: '<svg viewBox="0 0 24 24"><path d="M12 3c3 3 5 6 5 10a5 5 0 0 1-10 0c0-4 2-7 5-10Zm0 6v11"/></svg>', quote: 'Roasted rice gives a smooth, coffee-like cup without the jitters, so you can enjoy it any time, even at night.', by: 'Why rice coffee', on: 'IMA Rice Coffee' },
-      ];
-      reviewsEl.innerHTML = `<div class="container">
-        <div class="section-head reveal"><div class="eyebrow">Health in every cup</div><h2 class="h-serif">Goodness you can <em>feel</em></h2>
-          <p class="rv-avg">Real customer reviews are coming soon. Here is what makes every IMA cup special.</p></div>
-        <div class="tm-list">${B.map((r, i) => `<article class="tm tm-benefit" style="--i:${i}">
-            <div class="tm-ph tm-ico">${r.icon}</div>
-            <div class="tm-body"><small class="tm-tag">${r.tag}</small><blockquote>${r.quote}</blockquote>
-              <cite>— ${r.by} <span>| ${r.on}</span></cite></div></article>`).join('')}
-          <article class="tm tm-invite" style="--i:${B.length}">
-            <div class="tm-ph tm-ico">${starRow(5)}</div>
-            <div class="tm-body"><small class="tm-tag">Your review</small><blockquote>Tried IMA Tea or Rice Coffee? We would love to hear how it fits your day.</blockquote>
-              <div class="tm-rate">${starRow(5)}<a class="tm-count tm-link" href="contact.html">Share your review →</a></div></div></article>
-        </div></div>`;
-      reviewsEl.hidden = false;
-      const tio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); tio.unobserve(e.target); } }), { threshold: 0.25 });
-      $$('.tm, .section-head', reviewsEl).forEach((t) => tio.observe(t));
+    const list = mine.length ? mine : allReviews;
+    if (list.length) {
+      const avg = list.reduce((s2, r) => s2 + (+r.rating || 5), 0) / list.length;
+      paintCarousel(reviewsEl, list.map((r) => {
+        const prod = PRODUCTS.find((p) => p.id === r.product);
+        const ini = String(r.name).trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+        return {
+          ph: r.photo ? `<img src="${esc(r.photo)}" alt="${esc(r.name)}" loading="lazy" />` : `<span>${esc(ini)}</span>`,
+          name: esc(r.name), sub: esc(r.location || (prod ? 'Review on ' + prod.name : '')),
+          quote: esc(r.quote),
+          foot: `${starRow(+r.rating || 5)}${+r.count ? `<span class="tm-count">${(+r.count).toLocaleString('en-PH')} 5-star reviews</span>` : r.benefit ? `<span class="tm-tag">${esc(r.benefit)}</span>` : ''}`,
+        };
+      }), { eyebrow: 'Customer stories', title: mine.length ? 'What customers <em>say</em>' : 'Loved by our <em>customers</em>', sub: `${starRow(Math.round(avg * 2) / 2)}<b>${avg.toFixed(1)}</b> from ${list.length} customer review${list.length === 1 ? '' : 's'}` });
+    } else if (reviewsEl) {
+      /* No real reviews yet: benefits in the same carousel + an invite (never invented customer quotes). */
+      const ICO = (p) => `<svg viewBox="0 0 24 24"><path d="${p}"/></svg>`;
+      paintCarousel(reviewsEl, [
+        { ph: ICO('M5 19c0-8 5-14 15-15-1 10-7 15-15 15Zm0 0 7-7'), name: 'Rich in nutrients', sub: 'IMA Malunggay Herbal Teas', quote: 'Malunggay leaves are naturally packed with vitamins, minerals and antioxidants, all in one warm, comforting cup.', foot: '<span class="tm-tag">Why malunggay</span>' },
+        { ph: ICO('M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V9Zm13 1h1.5a2.5 2.5 0 0 1 0 5H17M8 2c-.8 1.2.8 2 0 3.5M12 2c-.8 1.2.8 2 0 3.5'), name: 'A calm daily ritual', sub: 'Vanilla and Guyabano blends', quote: 'Light, earthy and naturally herbal, with no added sugar. Enjoy it warm in the morning or iced in the afternoon.', foot: '<span class="tm-tag">How to enjoy it</span>' },
+        { ph: ICO('M12 3c3 3 5 6 5 10a5 5 0 0 1-10 0c0-4 2-7 5-10Zm0 6v11'), name: 'Zero caffeine', sub: 'IMA Rice Coffee', quote: 'Roasted rice gives a smooth, coffee-like cup without the jitters, so you can enjoy it any time, even at night.', foot: '<span class="tm-tag">Why rice coffee</span>' },
+        { invite: true, ph: '<span>★</span>', name: 'Your review here', sub: 'Tried IMA Tea or Rice Coffee?', quote: 'We would love to hear how it fits your day. Your words could be the next one on this page.', foot: `${starRow(5)}<a class="tm-link" href="contact.html">Share your review →</a>` },
+      ], { eyebrow: 'Health in every cup', title: 'Goodness you can <em>feel</em>', sub: '' });
     }
   }
 
