@@ -240,6 +240,9 @@
   /* ---------- Hero banner slider (extra slides managed in admin → Website content) ---------- */
   const UNS = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
   const DEFAULT_SLIDES = [
+    { image: 'assets/hero-moringa-tea.webp', image_m: 'assets/hero-moringa-tea-sm.webp', pos: '62% 50%', pos_m: '78% 50%',
+      eyebrow: 'Your daily ritual', title: 'A calm cup of', title_em: 'malunggay goodness.',
+      text: 'Light, earthy and naturally herbal. Enjoy IMA Malunggay Tea warm in the morning or iced in the afternoon.', cta: 'Shop Herbal Teas', href: 'herbal-teas.html' },
     { image: UNS('1790053101987-edded0e97537', 1920), image_m: UNS('1790053101987-edded0e97537', 900), pos: '60% 40%',
       pouches: ['assets/p-vanilla-front.webp', 'assets/p-guyabano-front.webp'],
       eyebrow: 'From the miracle tree', title: 'Pure malunggay,', title_em: 'brewed with care.',
@@ -261,40 +264,56 @@
     const slides = [first, ...extra];
     const bg = heroEl.querySelector('.h2-bg');
     const mob = matchMedia('(max-width:860px)').matches;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DUR = 7000;
     extra.forEach((x, k) => {
       const lay = document.createElement('div'); lay.className = 'h2-alt'; lay.dataset.i = k + 1;
-      lay.innerHTML = `<img data-src="${esc(mob && x.image_m ? x.image_m : x.image)}" alt="" style="object-position:${esc(x.pos || '50% 50%')}" />` +
-        ((x.pouches || []).length ? `<div class="h2-pouches n${x.pouches.length}">${x.pouches.map((u) => `<img data-src="${esc(u)}" alt="" />`).join('')}</div>` : '');
+      const pos = (mob && x.pos_m) || x.pos || '50% 50%';
+      lay.innerHTML = `<img data-src="${esc(mob && x.image_m ? x.image_m : x.image)}" alt="" decoding="async" style="object-position:${esc(pos)}" />` +
+        ((x.pouches || []).length ? `<div class="h2-pouches n${x.pouches.length}">${x.pouches.map((u) => `<img data-src="${esc(u)}" alt="" decoding="async" />`).join('')}</div>` : '');
       bg.appendChild(lay);
     });
+    heroEl.style.setProperty('--h2-dur', DUR + 'ms');
     const copy = heroEl.querySelector('.h2-copy');
     const dots = document.createElement('div'); dots.className = 'h2-dots';
-    dots.innerHTML = slides.map((_, k) => `<button aria-label="Slide ${k + 1}" class="${k ? '' : 'on'}"><i></i></button>`).join('');
+    dots.innerHTML = slides.map((_, k) => `<button aria-label="Slide ${k + 1}" class="${k ? '' : 'on'}"><i><u></u></i></button>`).join('');
     heroEl.appendChild(dots);
-    let cur = 0, timer;
-    const load = (k) => $$(`.h2-alt[data-i="${k}"] img[data-src]`, bg).forEach((i) => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+    let cur = 0, timer, z = 2, busyT;
+    const loadAll = () => $$('.h2-alt img[data-src]', bg).forEach((i) => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+    const restartDot = (k) => $$('button', dots).forEach((d, j) => { d.classList.remove('on'); if (j === k) { void d.offsetWidth; d.classList.add('on'); } });
     const show = (k) => {
       if (k === cur) return;
-      load(k); load((k + 1) % slides.length);
-      const x = slides[k];
-      $$('.h2-alt', bg).forEach((l) => l.classList.toggle('on', +l.dataset.i === k));
+      loadAll();
+      const prev = cur, x = slides[k];
+      const inL = k ? $(`.h2-alt[data-i="${k}"]`, bg) : null, outL = prev ? $(`.h2-alt[data-i="${prev}"]`, bg) : null;
+      if (inL) { inL.style.zIndex = ++z; inL.classList.add('on'); }
+      clearTimeout(busyT);
+      busyT = setTimeout(() => { $$('.h2-alt', bg).forEach((l) => { if (l !== inL) l.classList.remove('on'); }); }, 1700);
+      if (!inL && outL) { outL.style.zIndex = ++z; outL.classList.remove('on'); }
       copy.classList.add('swap');
       setTimeout(() => {
         $('#heroEyebrow').textContent = x.eyebrow || ''; $('#heroTitle').textContent = x.title || ''; $('#heroTitleEm').textContent = x.title_em || '';
         $('#heroText').textContent = x.text || ''; const b = $('.h2-cta .btn'); if (b) { b.textContent = x.cta || 'Shop Now'; b.setAttribute('href', x.href || 'shop.html'); }
-        copy.classList.remove('swap');
-      }, 450);
-      $$('button', dots).forEach((d, j) => d.classList.toggle('on', j === k));
+        copy.classList.remove('swap'); copy.classList.add('enter');
+        setTimeout(() => copy.classList.remove('enter'), 1200);
+      }, 520);
+      restartDot(k);
       cur = k;
     };
     const next = () => show((cur + 1) % slides.length);
-    const play = () => { clearInterval(timer); timer = setInterval(next, 6500); };
+    const play = () => { clearInterval(timer); if (!reduce) { heroEl.classList.remove('paused'); timer = setInterval(next, DUR); } };
+    const pause = () => { clearInterval(timer); heroEl.classList.add('paused'); };
     dots.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { show([...dots.children].indexOf(b)); play(); } });
     let sx = null;
     heroEl.addEventListener('touchstart', (e) => (sx = e.touches[0].clientX), { passive: true });
     heroEl.addEventListener('touchend', (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) { show((cur + (dx < 0 ? 1 : slides.length - 1)) % slides.length); play(); } sx = null; });
-    heroEl.addEventListener('mouseenter', () => clearInterval(timer)); heroEl.addEventListener('mouseleave', play);
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { setTimeout(() => load(1), 2500); play(); }
+    heroEl.addEventListener('mouseenter', pause); heroEl.addEventListener('mouseleave', play);
+    document.addEventListener('visibilitychange', () => (document.hidden ? pause() : play()));
+    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1800));
+    addEventListener('load', () => idle(loadAll));
+    setTimeout(loadAll, 4000);
+    setTimeout(() => copy.classList.add('ready'), 1900);
+    restartDot(0); play();
   }
 
   /* ---------- Customer reviews (managed in admin → Website content → Reviews) ---------- */
