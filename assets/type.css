@@ -390,6 +390,7 @@ header.site .mnav-link::after{height:2px!important}
 .h2-dots button{width:30px;height:18px;display:grid;place-items:center}
 .h2-dots i{display:block;width:100%;height:3px;border-radius:3px;background:rgba(245,238,223,.35);transition:background .3s}
 .h2-dots button.on i{background:var(--gold-light)}
+@media (max-width:1280px) and (min-width:861px){.h2-pouches{height:48%;right:3%;bottom:12%}}
 @media (max-width:860px){
   .h2-pouches{right:6%;bottom:14%;height:58%}
   .h2-dots{bottom:auto;top:calc(min(74vw,560px) - 30px)}

@@ -246,7 +246,7 @@
       text: 'Every IMA blend starts with real malunggay leaves. No added sugar, just a comforting cup you can enjoy hot or iced.', cta: 'Shop Herbal Teas', href: 'herbal-teas.html' },
     { image: UNS('1571934811356-5cc061b6821f', 1920), image_m: UNS('1571934811356-5cc061b6821f', 900), pos: '50% 50%',
       pouches: ['assets/p-pure-rice-front.webp', 'assets/p-rice-malunggay-front.webp'],
-      eyebrow: 'New · Caffeine-free', title: 'Rice Coffee,', title_em: 'all comfort, no caffeine.',
+      eyebrow: 'New · Caffeine-free', title: 'Rice Coffee,', title_em: 'zero caffeine.',
       text: 'Roasted rice for a smooth, coffee-like cup any time of day. Choose Pure Rice or Rice Coffee with Malunggay.', cta: 'Shop Rice Coffee', href: 'rice-coffee.html' },
     { image: UNS('1627435601361-ec25f5b1d0e5', 1920), image_m: UNS('1627435601361-ec25f5b1d0e5', 900), pos: '75% 50%',
       pouches: ['assets/p-vanilla-front.webp'],
