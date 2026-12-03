@@ -268,6 +268,21 @@ a.stat:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(0,0,0,.3
 .le-a svg{width:15px;height:15px}
 @media (max-width:700px){.le{grid-template-columns:1fr}.le-f{grid-template-columns:1fr}}
 .rcpt-box img{max-width:100%;max-height:420px;border-radius:10px;border:1px solid var(--line);display:block}
+.del-ov{position:fixed;inset:0;z-index:80;background:rgba(8,18,12,.55);display:grid;place-items:center;padding:20px;opacity:0;transition:opacity .25s}
+.del-ov.on{opacity:1}
+.del-box{width:min(420px,100%);background:#fff;border-radius:16px;padding:26px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6);transform:translateY(12px) scale(.98);transition:transform .25s}
+.del-ov.on .del-box{transform:none}
+.del-ic{width:48px;height:48px;border-radius:50%;background:#FCE6E3;color:var(--red);display:grid;place-items:center;margin-bottom:14px}
+.del-ic svg{width:22px;height:22px}
+.del-box h3{font-size:19px;font-weight:700;margin-bottom:8px}
+.del-box > p{color:#4d574f;line-height:1.55;font-size:14px;margin-bottom:12px}
+.del-sum{display:flex;justify-content:space-between;background:#FBF9F4;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.del-tip{background:#FFF6DD!important;border:1px solid #F0DDA4;border-radius:10px;padding:10px 12px;font-size:13px!important;color:#6B5313!important}
+.del-box input{margin-bottom:16px;font-size:16px;font-weight:700;letter-spacing:.06em}
+.del-a{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.btn-del{background:var(--red);color:#fff}.btn-del:hover:not(:disabled){background:#8E2A20}
+.btn-del:disabled{background:#E7B9B3;opacity:1;cursor:not-allowed}
+@media (max-width:900px){.df{flex-wrap:wrap;gap:8px}.df .sp{display:none}.df .btn{flex:1}.df #oDel{order:9;flex:0 0 100%;border:none;background:none;text-decoration:underline;padding:6px 0 0}}
 /* ---------- Reviews / inquiries ---------- */
 .rvc{padding:20px 24px;border-bottom:1px solid #F0EBE0;display:grid;grid-template-columns:1fr auto;gap:14px}
 .rvc:last-child{border-bottom:none}
@@ -894,7 +909,8 @@ a.stat:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(0,0,0,.3
         <span>Promos by email</span><div>${o.delivery.marketing === 'yes' ? 'Yes' : 'No'}</div></div></div>` : ''}
       <div class="box"><h4>Items</h4>${o.items.map((i) => `<div class="it"><span>${i.qty}× ${esc(i.name)} · ${i.bags} bags</span><b>${money(i.line_total)}</b></div>`).join('')}<div class="tot"><span>Total</span><span>${money(o.subtotal)}</span></div></div>
       <div class="box"><h4>Private notes</h4><textarea id="oNotes" placeholder="e.g. Paid via QR ref 1234 · shipped via J&T">${esc(o.admin_notes)}</textarea></div>`,
-      `<div class="sp"></div><button class="btn btn-o" id="oCancel">Close</button><button class="btn btn-p" id="oSave">Save changes</button>`);
+      `<button class="btn btn-d btn-s" id="oDel" type="button">Delete order</button><div class="sp"></div><button class="btn btn-o" id="oCancel">Close</button><button class="btn btn-p" id="oSave">Save changes</button>`);
+    $('#oDel').onclick = () => confirmDelete(o);
     if (o.receipt_path) sb.storage.from('receipts').createSignedUrl(o.receipt_path, 3600).then(({ data, error }) => {
       const el = $('#rcptView'); if (!el) return;
       if (error || !data) { el.innerHTML = '<p class="hint" style="margin:0">Could not load the receipt.</p>'; return; }
@@ -907,6 +923,39 @@ a.stat:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(0,0,0,.3
       const { error } = await sb.from('orders').update({ status: st, admin_notes: $('#oNotes').value }).eq('id', o.id);
       if (error) return toast(error.message, true);
       toast('Order updated'); closeD(); await loadOrders(); paint(view);
+    };
+  };
+
+  /* Delete an order (two-step, must type the order number) */
+  const confirmDelete = (o) => {
+    const ov = document.createElement('div'); ov.className = 'del-ov';
+    ov.innerHTML = `<div class="del-box" role="dialog" aria-modal="true" aria-labelledby="delT">
+      <div class="del-ic">${I.del}</div>
+      <h3 id="delT">Delete order #${o.order_no}?</h3>
+      <p>This permanently removes the order${o.receipt_path ? ' and its payment receipt' : ''} from your records. <b>This can’t be undone.</b></p>
+      <div class="del-sum"><span>${esc(o.customer_name)}</span><b>${money(o.subtotal)}</b></div>
+      <p class="del-tip">If this is a real order that didn’t push through, set it to <b>Cancelled</b> instead so your sales history stays complete.</p>
+      <label class="l" for="delIn">Type <b style="color:var(--red)">${o.order_no}</b> to confirm</label>
+      <input id="delIn" inputmode="numeric" autocomplete="off" placeholder="${o.order_no}" />
+      <div class="del-a"><button class="btn btn-o" id="delNo" type="button">Keep order</button><button class="btn btn-del" id="delYes" type="button" disabled>Delete permanently</button></div>
+    </div>`;
+    document.body.appendChild(ov);
+    requestAnimationFrame(() => ov.classList.add('on'));
+    const close = () => { ov.classList.remove('on'); setTimeout(() => ov.remove(), 250); };
+    const inp = $('#delIn', ov), yes = $('#delYes', ov);
+    setTimeout(() => inp.focus(), 200);
+    inp.oninput = () => { yes.disabled = inp.value.trim() !== String(o.order_no); };
+    $('#delNo', ov).onclick = close;
+    ov.addEventListener('click', (e) => { if (e.target === ov) close(); });
+    ov.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    yes.onclick = async () => {
+      if (inp.value.trim() !== String(o.order_no)) return;
+      yes.disabled = true; yes.textContent = 'Deleting…';
+      if (o.receipt_path) await sb.storage.from('receipts').remove([o.receipt_path]);
+      const { error } = await sb.from('orders').delete().eq('id', o.id);
+      if (error) { yes.disabled = false; yes.textContent = 'Delete permanently'; return toast(error.message, true); }
+      close(); closeD(); toast(`Order #${o.order_no} deleted`);
+      await loadOrders(); paint(view);
     };
   };
 
